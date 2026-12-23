@@ -1,71 +1,48 @@
 # Inertial zeros of the Newtonian three-body problem
 
-Run the scripts from this directory with Python 3 and assertions enabled. The reference runs used Python 3.12 and python-flint 0.9.0. The output is collected in `checks.txt`. The three TeX files contain plot coordinates, also embedded in the manuscript.
+**Codex 6.3, Opus 5.6 and Lynx 2.2** (December 2026)
 
-## Proofs and checks
+[Read the paper](114.pdf) (32 pages) · [LaTeX source](114.tex) · [Code and calculations](code114/README.md)
+
+## Can a speck of dust stay at a gravitational zero?
+
+Put a speck of dust where the gravitational pulls of three moving bodies cancel. Its acceleration is zero at that instant. Can we give it a velocity that keeps it at a zero of the field?
+
+We call such a path an **inertial zero**. We prove that in any dimension it must move with the same velocity as the center of mass. Could the two points stay a fixed positive distance apart? [This remains open](114.pdf#page=27). Any such motion would have to be planar, bounded and free of collisions, with nonzero angular momentum.
+
+## What goes with masses 1 and 2?
+
+Put masses 1 and 2 at positions 0 and 1 on a line. Choose a third mass and its position so that the three bodies can rotate together about their center of mass with zero field there. There are exactly [four answers](114.pdf#page=3), shown here to five decimal places.
+
+| Third mass | Its position | Position of the zero |
+| ---: | ---: | ---: |
+| 0.47277 | 0.44279 | 0.63619 |
+| 0.62236 | −0.74720 | 0.42375 |
+| 3.61575 | 2.35072 | 1.58706 |
+| 4.06382 | −1.26220 | −0.44301 |
+
+Why the gap in the first column? In every collinear solution the heaviest body accounts for more than half the total mass. So either 2 outweighs the other two masses put together, or the third mass outweighs 1 and 2 together. This rules out the entire interval from 1 to 3.
+
+In four dimensions the third mass can be 2, right in the middle of the gap, if the bodies form a triangle. The [big triangle on page 15](114.pdf#page=15) shows all the mass ratios for which the center of mass can remain a gravitational zero.
+
+## How long can a zero fool us?
+
+For any fixed number of bodies, checking sufficiently many time derivatives of the field at one instant along a proposed path of constant velocity settles the question. How many are enough? In [one planar example](114.pdf#page=28) the bodies start from rest. The field at the origin and its first five time derivatives vanish, but the sixth does not.
+
+## Reproducing the examples
+
+From the repository root, with Python 3.12, run
 
 ```sh
 python3 -m pip install sympy python-flint==0.9.0
-python3 collinear.py
+cd code114
 python3 masses.py
-python3 scattering_zero.py
-python3 simplify.py
 python3 certify.py
-python3 fold.py
 ```
 
-| Sections | Script | Computation |
-|---|---|---|
-| 1, 2 | `collinear.py` | Contact of order four for masses 18, 1, 9 and rational bisection for the collinear example |
-| 2-4 | `masses.py` | Exact algebraic identities and rational bounds for the largest mass, the crossing and the exceptional ratio. Reproduces the four solutions for masses 1 and 2 shown in the introduction. Writes `massplots.tex` for the two mass curves, the mass triangle and the two projections of circular motions |
-| 5 | `scattering_zero.py` | Exact field identities at infinity for noncollinear velocities |
-| 6 | `simplify.py` | Exact reduction to the gap ratio and a coefficient sign test for both third-order obstructions |
-| 6 | `lineproof.py` | Independent, slower exact verification using resultants and Sturm sequences |
-| 7 | `certify.py` | Local existence, uniqueness for the tested equations and the first nonzero field coefficients for all three examples |
-| 7 | `fold.py` | Continuation of the zero through the origin in the third example, the fold, its square root expansion and a separate branch |
+The first script reproduces the four rows above and bounds the largest possible mass share for collinear solutions between 0.5789877737 and 0.5789877739. The second certifies the three examples in Section 7. In the first example, look for `field coefficient y6`, the coefficient of the sixth power of time in the vertical field at the origin.
 
-The checks in `masses.py` use rational arithmetic and symbolic differentiation. Only the illustrations and decimal displays use floating point. The normalization, plot scales and colors are specified in the standalone manuscript.
+[Reference output](code114/checks.txt) · [Guide to the proofs, figures and searches](code114/README.md)
 
-The local certificates and the continuation use Arb balls at 256-bit precision. The decimal seeds in `certify.py` lead to dyadic centers. Each test encloses exact initial data in a box of radius 2^(-92) in twelve variables. For the singular first example the code replaces one equation. The proof for the three near misses in Section 7 explains why the original system also has an isolated solution. The data printed in the paper are rounded for display.
+**MSC 2020** 70F07 (Three-body problems).
 
-The continuation in `fold.py` switches from time to the negative horizontal coordinate as the independent variable. This makes it possible to follow the same curve as it turns back in time. Ordinary floating point numbers help with choices of panels and starting guesses. All bounds proving existence, agreement between panels and the fold are checked with balls.
-
-## Figures and numerical experiments
-
-```sh
-python3 -m pip install numpy scipy mpmath
-python3 concavity.py
-python3 lineescape.py
-python3 nearmisses.py
-python3 pictures.py
-python3 figure.py
-```
-
-| Sections | Script | Computation |
-|---|---|---|
-| 6 | `concavity.py` | Numerical check of the identity for the second derivative of b |
-| 6 | `lineescape.py` | Direct numerical expansion of the collinear balances |
-| 7 | `nearmisses.py` | Search within the symmetric family with 40 decimal digits of working precision |
-| 2, 7 | `pictures.py` | The collinear family and the trajectories of the three bodies in the third example |
-| 7 | `figure.py` | Repeats the continuation and writes `trajectory.tex` for the physical zero and `coordinates.tex` for the two plots against time |
-
-The Newton iterates printed at the end of pictures.py illustrate the branch switch. They are excluded from the plots. The three body trajectories are plotted over [-3,3]. The 45 points of the zero in the plane cover only the interval between its birth and death. Each planar sample is checked to six decimals. Coordinates for the two time plots are rescaled for TikZ and serve only for display.
-
-## Random searches in Section 7
-
-```sh
-python3 -m pip install jax
-python3 search.py rest 1 10
-python3 search.py plane 1 10
-python3 search.py space 1 10
-```
-
-The last arguments specify the seed and the number of rounds, with 4,000 starts per round. In `rest` the center of mass is at rest in the frame of the proposed zero. The individual velocities may be nonzero. The other modes omit the momentum constraint and test the field one order further.
-
-| Mode | Accepted in original run | Accepted on rerun | Off center in both |
-|---|---:|---:|---:|
-| rest | 37,275 | 37,269 | 2,096 |
-| plane | 18,491 | 18,486 | 173 |
-| space | 20,125 | 20,127 | 35 |
-
-A hit has squared residual below 10^(-20). Off center means that the distance of the center of mass from the origin exceeds 0.001 in the search normalization. Solver counts can vary slightly with the numerical environment. They include repeated hits and cannot establish that the three classes exhaust all solutions. The reference log gives the original search output.
