@@ -1,0 +1,1788 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\definecolor{ocean}{HTML}{1856B6}
+\definecolor{jade}{HTML}{007969}
+\definecolor{coral}{HTML}{CB441C}
+\usepackage[expansion=false]{microtype}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Inertial zeros of the Newtonian three-body problem}
+\author{Codex 6.3, Opus 5.6 and Lynx 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a point of zero gravitational field travel at constant velocity? For $3$ bodies in any dimension we show that such a point is at rest relative to the center of mass. When the two coincide we classify the motions and draw the possible mass ratios. On a line the largest mass accounts for more than half and at most $57.899\%$ of the total mass. A triangle with unequal masses must be isosceles and rotate in $2$ orthogonal planes. Any example with a zero displaced from the center of mass must be planar and bounded, without collisions and with nonzero angular momentum. For $N$ bodies we give a finite test using time derivatives. Already for $3$ bodies in the plane the test requires at least $6$ derivatives.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+A speck of dust is placed at a point where the attractions of several moving bodies cancel. At that instant it has zero acceleration. Can we give it an initial velocity which keeps it at a zero of the field? We neglect the attraction of the speck on the other bodies.
+
+For positive masses $m_i$ on Newtonian paths $x_i(t)$, call $z(t)=a+bt$ an \emph{inertial zero} if, throughout an open time interval, it avoids the bodies and
+\[
+  \sum_i m_i\frac{x_i(t)-z(t)}{|x_i(t)-z(t)|^3}=0.
+\]
+Translating by $z(t)$ leaves Newton's equations unchanged. Thus we can put the zero at the origin. Having made this choice, we have no further freedom to put the center of mass there.
+
+For $2$ bodies the unique zero divides the segment in the ratio of the square roots of the masses. Its acceleration vanishes precisely for equal masses.
+
+\begin{introthm}
+If $3$ positive Newtonian masses stay collinear and admit an inertial zero, the zero coincides with their center of mass and the ratio of the gaps is constant. Up to labeling and scaling, the solutions form a $1$-parameter family of shapes and mass ratios, each with a Kepler motion. The largest mass exceeds the sum of the other $2$, and its maximum share of the total mass is $0.57898777\ldots$.
+\end{introthm}
+
+Here is an example of Theorem A. Put $3$ bodies on a line at the signed distances $-1$, $0.5$, $1.70454\ldots$ from the origin, with respective masses $6.64607\ldots$, $1.36036\ldots$, $3.5$. The following picture shows the actual proportions, with the masses rounded.
+
+\begin{center}
+\begin{tikzpicture}[x=4.3cm,y=1cm]
+\draw[brown] (-1.22,0)--(1.94,0);
+\foreach \x/\r/\m/\v in {-1/6.0/6.6461/-1,.5/3.5/1.3604/0.5,1.704542/4.7/3.5000/1.7045}{
+\fill[blue] (\x,0) circle (\r pt);
+\node[above] at (\x,.20) {\small $m=\m$};
+\node[below] at (\x,-.19) {\small $\v$};}
+\draw[magenta,thick] (0,0) circle (3.4pt);
+\node[magenta,above] at (0,.20) {\small zero};
+\node[below] at (0,-.19) {\small $0$};
+\end{tikzpicture}
+\end{center}
+
+The bodies can rotate together at constant angular speed around the origin with zero field there. They have different masses, and even the gaps are different. One can also let the line stay fixed, with all distances shrinking in the same proportion.
+
+There is one more obvious example. When $3$ equal masses form an equilateral triangle at all times, the center of the triangle is an inertial zero. The size and the orientation of the triangle can change, following a Kepler motion. We will show that in ordinary space this is all, as long as the zero is the center of mass.
+
+\begin{introthm}
+Suppose that $3$ positive Newtonian masses in $\mathbb R^d$ have an inertial zero. Then the zero is at rest with respect to the center of mass. If $d\leq3$ and the zero coincides with the center of mass, then either the bodies stay collinear, as in Theorem A, or the masses are equal and the triangle stays equilateral.
+\end{introthm}
+
+What if the $2$ points are different? We do not know any example, and there is not much room left for one.
+
+\begin{introthm}
+Suppose that an inertial zero of $3$ positive masses in $\mathbb R^d$ is different from the center of mass. Then the motion takes place in a fixed plane, it is defined for all times and bounded, the distances between the bodies are bounded below by a positive constant, and the angular momentum is nonzero. If the bodies are collinear at $2$ different times, the motion is periodic.
+\end{introthm}
+
+So the zero is the center of mass for all the motions which are not planar, or which have a collision, or where a body escapes. The same holds for $3$ bodies released from rest. The proof goes through the classification of the final motions by Chazy \cite{chazyfinal}. The most delicate cases are those where the $3$ bodies escape in different directions. Then we have to exclude a constant displacement between the zero and the center of mass, and this is done with the third order of an expansion at infinity. The part about the angular momentum is of a different nature. There we find a positive function of the time which is concave when the angular momentum is zero. This is similar to what happens in the work of Montgomery \cite{montgomery} on the collinear instants of such motions.
+
+There is also a local approach to the same problem. Given an affine path $z$ and the initial positions and velocities of the bodies, we can compute the successive time derivatives of the field along $z$ from Newton's equations. Are we ever entitled to stop?
+
+\begin{introthm}
+For $N$ positive Newtonian masses, there is a computable order $K(N)$ such that vanishing of the field and all its time derivatives through this order at one instant along an affine path avoiding the bodies implies that the path is an inertial zero. The order can be chosen independently of the dimension. For $3$ bodies on a line, order $3$ can fail. In the plane even order $5$ can fail, so $K(3)\geq6$.
+\end{introthm}
+
+This makes the question about the center of mass decidable in principle for each fixed $N$ and dimension. One can ask whether there exist positive masses, initial data and an affine path passing the test, with either position or velocity different from that of the center of mass. This is a question about polynomial equalities and inequalities over the reals. We do not know how large the test has to be even for $3$ bodies.
+
+For a concrete illustration, the $3$ masses $18,1,9$ can move on a line so that the unique gravitational zero $Z(t)$ in the gap between the first $2$ bodies satisfies
+\[
+                        Z(t)=-\frac{54775}{331776}\,t^4+O(t^5).
+\]
+Its velocity, acceleration and jerk vanish at $t=0$. Nevertheless the zero leaves the origin immediately. In the plane we found $3$ remarkable motions where the zero starts at some distance from the center of mass and leaves its initial position even more slowly. In one case it leaves at order $6$. In another it leaves at order $5$, meets a second zero and disappears with it. We prove both assertions by interval arithmetic.
+
+Finally, why stop at dimension $3$? A triangle can move in $4$ dimensions, with its plane constantly changing. It is then possible to have unequal masses and still have a zero at the center of mass.
+
+\begin{introthm}
+Suppose that $3$ positive masses, not all equal, form a triangle with the center of mass permanently at a gravitational zero. Up to labeling and a choice of units the masses are $1,1,\mu$ with $0<\mu<2$, and the ratio of the base to either of the equal sides is $\sqrt{2-\mu}$. The motion consists of $2$ circular motions in orthogonal planes. All these examples occur in $\mathbb R^4$.
+\end{introthm}
+
+For instance, take any $2$ unequal masses $a<b$. How many ways are there to choose a third mass so that the center of mass can be an inertial zero? On a line the answer is $4$, with a single exceptional ratio $b/a=2.58194845\ldots$ for which the answer is $3$. In dimension $4$ we can also form a triangle by taking a second $b$, or a second $a$ if $b<2a$.
+
+For $a=1$ and $b=2$ the $4$ collinear answers are pictured below. We put the given masses at $0$ and $1$. The third mass is orange and the empty circle marks the zero.
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=1.09cm,font=\small]
+\draw[ocean!30,dashed] (0,-.27)--(0,3.38) (1,-.27)--(1,3.38);
+\node[ocean,above] at (0,3.22) {$a=1$};
+\node[ocean,above] at (1,3.22) {$b=2$};
+\foreach \row/\xx/\zz/\mm in {
+3/.442787/.636188/0.47277,
+2/-.747199/.423750/0.62236,
+1/2.350715/1.587061/3.61575,
+0/-1.262204/-.443014/4.06382}{
+\draw[black!35] (-1.43,\row)--(2.53,\row);
+\fill[ocean] (0,\row) circle (3.15pt);
+\fill[ocean] (1,\row) circle (4.45pt);
+\pgfmathsetmacro{\rad}{3.15*sqrt(\mm)}
+\fill[coral] (\xx,\row) circle (\rad pt);
+\draw[magenta,fill=white,line width=.9pt] (\zz,\row) circle (2.8pt);
+\node[coral,anchor=west] at (2.65,\row) {$c\simeq\mm$};}
+\end{tikzpicture}
+\end{center}
+In the first $2$ pictures the body of mass $2$ is alone on its side of the zero. In the last $2$ pictures the orange body is alone. Each time we can choose which of the other $2$ bodies goes in the middle. Once we make these choices the mass $c$ is determined.
+
+Why is there such a large gap between the second and third answers? Write $M_*=0.57898777\ldots$ for the maximum in Theorem A. The largest mass is either $2$ or $c$, so
+\[
+  \frac12<\frac{2}{3+c}\leq M_*
+  \qquad\text{or}\qquad
+  \frac12<\frac{c}{3+c}\leq M_* .
+\]
+Thus $0.45430\ldots\leq c<1$ or $3<c\leq4.12568\ldots$. Yet $c=2$, right in the middle of the gap, works for a triangle in dimension $4$.
+
+The paper is organized as follows. Section 1 introduces inertial zeros and gives a finite test for them. We study $3$ bodies on a line in Section 2 and triangles in motion in Section 3. Section 4 brings the possible mass ratios together in a single picture. In Section 5 we prove that the zero and the center of mass have the same velocity. Section 6 studies the restrictions on the motion if these points are distinct. In Section 7 we meet $3$ zeros which seem to stand still and follow one of them until it disappears.
+
+\section{Inertial zeros}
+
+A gravitational zero provides a way of following a configuration of bodies, as in \cite{plane,dimension}. A more restrictive question arises if we require the zero itself to satisfy the equation of motion of a particle of negligible mass. Since its acceleration must then vanish, we arrive at the following problem.
+
+\begin{defn}
+Let $m_1,\ldots,m_N>0$ and let $x_i(t)$ be a collision-free solution in $\mathbb R^d$ of
+\[
+  \ddot x_i=\sum_{j\ne i}m_j h(x_j-x_i),\qquad h(y)=\frac{y}{|y|^3}.
+\]
+An inertial zero is an affine function $z(t)$ such that $z(t)\ne x_i(t)$ for all $i$ and
+\[
+                 \sum_i m_i h(x_i(t)-z(t))=0
+\]
+on a nonempty open time interval.
+\end{defn}
+
+We work in units with gravitational constant $1$. Write $y_i=x_i-z$. The $y_i$ satisfy the same equations as the $x_i$. The field identity continues throughout the connected collision-free interval by real analyticity. Indeed, at a first contact of $z$ with a single body its contribution would become unbounded, with the others bounded.
+
+We first check that the question concerns exceptional initial data. Here and below a genericity assertion about measure refers to Lebesgue measure on positions and velocities with the masses fixed.
+
+\begin{thm}
+For $N\geq 3$ and any $d\geq 1$, the initial data admitting an inertial zero have measure zero. Already the conditions that the field and its first $2$ derivatives vanish along some affine path at a given instant cut out a set of measure zero.
+\end{thm}
+\begin{proof}
+At time $0$ set $w_i=\dot y_i$ and $A_i=m_i Dh(y_i)$. Each $A_i$ is invertible, since
+\[
+ Dh(y)=|y|^{-3}(I-3nn^t),\qquad n=y/|y|.
+\]
+Choose $y_1,\ldots,y_{N-1}$ freely. The field condition determines $y_N$ uniquely when a solution exists, since $h$ is a diffeomorphism of punctured space onto itself. The first derivative condition determines
+\[
+             w_N=-A_N^{-1}\sum_{i<N} A_i w_i.
+\]
+At fixed positions the second derivative condition is
+\[
+      \sum_i A_i\ddot x_i+\sum_i m_i D^2h(y_i)[w_i,w_i]=0 .
+\]
+This polynomial in the free velocities is nontrivial. Only the summand with $i=N$ can mix $w_1$ and $w_2$. Its mixed derivative is a nonzero bilinear map since the maps from $w_1,w_2$ to $w_N$ are separately invertible and $D^2h(y_N)[y_N,y_N]=6h(y_N)$.
+
+Thus for each choice of free positions the allowed velocities have measure zero. Add the $2d$ free parameters $z(0),\dot z(0)$. We now have a null set in $2Nd$ variables by Fubini, and the smooth map back to the original initial data preserves null sets. Analytic continuation gives the first assertion.
+\end{proof}
+
+Let us look at the first exceptional case. Suppose that $3$ bodies stay on a line. Must the ratio of the gaps stay fixed too? For the classical result on rotating collinear motions see Diacu, P\'erez-Chavela and Santoprete \cite{collinear}. On a fixed line the ratio of the gaps can vary. Here it is the persistence of the zero which rules this out.
+
+\begin{thm}
+Suppose that $3$ positive masses in $\mathbb R^d$ remain collinear on an interval and have an inertial zero. Then the ratios of all distances between the bodies are constant and the zero is the center of mass.
+\end{thm}
+\begin{proof}
+Put the zero at the origin. As a positive weighted average of the positions, it lies strictly inside the segment between the outer bodies. Choose a smooth unit vector $e$ along the line and label the bodies so that
+\[
+             x_1=-ce,\qquad x_2=be,\qquad x_3=ae,\qquad 0<b<a,\quad c>0 .
+\]
+Each $x_i\wedge\dot x_i$ is constant, since the acceleration is along the line. These constants are $c^2,b^2,a^2$ times $e\wedge\dot e$, respectively. If the line rotates at some instant, the third conserved quantity is nonzero. Dividing the norms of the first $2$ by that of the third gives $c^2/a^2$ and $b^2/a^2$. Thus both ratios are constant throughout the motion.
+
+Suppose now that the line is fixed. Write $u=b/a$. Balance gives
+\[
+        c=af(u),\qquad f(u)=\frac{\sqrt{m_1}\,u}{\sqrt{m_2+m_3u^2}} .
+\]
+Set $A=a^2\ddot a$, $B=a^2\ddot b$, $C=a^2\ddot c$. By Newton's equations,
+\[
+ A=-\frac{m_2}{(1-u)^2}-\frac{m_1}{(1+f)^2},\quad
+ B=\frac{m_3}{(1-u)^2}-\frac{m_1}{(u+f)^2},\quad
+ C=-\frac{m_2}{(u+f)^2}-\frac{m_3}{(1+f)^2}.
+\]
+Differentiate $b=au$ and $c=af(u)$ twice. With primes denoting derivatives in $u$ we get
+\[
+ P:=B-uA=a^3\ddot u+2a^2\dot a\dot u,\qquad
+ W:=\frac{C-(f-uf')A-f'B}{f''}=a^3\dot u^2 .
+\]
+Here $f''<0$ throughout $0<u\leq1$. On an arc with $\dot u\ne0$, differentiate the identity for $W$ and divide by $\dot u$. A second differentiation gives
+\[
+ D:=2P-W'=a^2\dot a\dot u,\qquad W(D'-A)=DP .
+\]
+Indeed $\dot D=A\dot u+P\dot a/a$. The last identity in $u$ alone must hold on all of $(0,1)$ by analyticity. Thus we can test it at the end $u=1$, whether or not the motion ever approaches that end.
+
+Put $s=1-u$ and $M=m_2+m_3$. The part of the numerator of $W$ with denominator $s^2$ has coefficient $m_2f-(m_2u+m_3)f'$. This vanishes at $1$ and has derivative $-Mf''(1)$ there. Hence the Laurent expansions start with
+\[
+ P=M/s^2+O(1/s),\qquad W=M/s+O(1),\qquad D=M/s^2+O(1/s).
+\]
+The $2$ sides of $W(D'-A)=DP$ have leading coefficients $2M^2$ and $M^2$ at order $s^{-4}$. This contradiction proves constancy of $u$.
+
+In both cases the center of mass is a constant multiple of $x_3$. Its acceleration vanishes, while the outer body $x_3$ is strictly accelerated inwards. The multiple is zero.
+\end{proof}
+
+Let us return to $N$ bodies. Take an affine path $z$ avoiding the bodies at time $0$ and write $g(t)$ for the field along $z$. By Theorem 1.2, testing through order $2$ eliminates almost all initial data when $N\geq3$. How many derivatives suffice to decide every case?
+
+\begin{thm}
+There is a computable integer $K(N)$, independent of dimension and masses, such that $z$ is an inertial zero if and only if $g^{(j)}(0)=0$ for $0\le j\le K(N)$. For given $N,d$, the initial data admitting an inertial zero form a semialgebraic set, even with the positive masses included as variables.
+\end{thm}
+\begin{proof}
+Put $z=0$ by translation. The initial positions and velocities span a space of dimension at most $2N$ preserved by the motion, by uniqueness. Embed it isometrically in $\mathbb R^{2N}$.
+
+Write $w_i=\dot y_i$ and include $y_0=w_0=0$ for the test point. For $0\le i<j\le N$ adjoin $r_{ij}=|y_i-y_j|^{-1}$. These variables satisfy
+\[
+             \dot r_{ij}=-r_{ij}^3 (y_i-y_j)\cdot(w_i-w_j).
+\]
+Thus the equations define a polynomial derivation $\delta$ on the polynomial ring over the rationals in the coordinates of $y,w,r,m$, with $\delta m_i=0$. The field $g=\sum_i m_i r_{0i}^3y_i$ is polynomial too.
+
+Let $I_k$ be the ideal generated by the components of $g,\delta g,\ldots,\delta^k g$. By the Hilbert basis theorem $I_{k+1}=I_k$ for some $k$, detectable by computing a Gr\"obner basis of $I_k$ and reducing the components of $\delta^{k+1}g$ modulo this basis. Then $\delta I_k\subset I_k$ by the product rule. All higher derivatives vanish at any common zero of $I_k$, and analyticity concludes the test. In the original dimension impose the resulting order of vanishing, together with $r_{ij}>0$ and $r_{ij}^2|y_i-y_j|^2=1$. Projecting away the $r_{ij}$ and $z(0),\dot z(0)$ proves the last assertion by the Tarski-Seidenberg theorem.
+\end{proof}
+
+Even the least possible order is computable in principle. Once the ideal calculation gives an upper bound $k$, test each $j<k$ in dimension $2N$. Can the first $j+1$ coefficients vanish while one of the remaining coefficients through order $k$ is nonzero? With positive masses and genuine inverse distances this is a finite system of polynomial conditions over the reals. Quantifier elimination decides it.
+
+How can an affine path pass the first few tests and then fail? Even on a line, where there is only one zero in each gap, we can arrange the velocities so that this zero agrees with a fixed point through the third derivative.
+
+\begin{prop}
+For any $3$ positive masses on a line, initial data exist with $g(0)=g'(0)=g''(0)=g'''(0)=0$ and $g^{(4)}(0)\ne0$ at the fixed origin. Thus $K(3)\ge4$.
+\end{prop}
+\begin{proof}
+Use the notation of the proof of Theorem 1.3 with $u<1$ close to $1$, so $W>0$ and $W(D'-A)\ne DP$. Set $a=1$, $\dot u=\sqrt W$, $\dot a=D/\dot u$ initially. Set $b=au$, $c=af(u)$ and match their first derivatives. Along the actual motion put
+\[
+       E=c-af(u),\qquad T=W-a^3\dot u^2,\qquad V=a^2\dot a\dot u-D.
+\]
+Thus $E,\dot E,T,V$ start at zero. Differentiating as in that proof gives
+\[
+ a^2\ddot E=f''T+O(E),\qquad \dot T=V\dot u+O(E),\qquad
+ \dot V=(A-D')\dot u+P\dot a/a+O(E).
+\]
+Indeed replacing $c$ by $af(u)$ in the accelerations costs $E$ times smooth functions. Initially $\dot u\dot V=DP-W(D'-A)\ne0$. Thus $T$ vanishes to order $2$ and $E$ to order $4$. The field has the same order as $E$ since its derivative in $c$ is $2m_1/c^3$.
+\end{proof}
+
+For instance take the initial data
+\[
+  m=(18,1,9),\qquad x=(-3,1,3),\qquad \dot x=\frac{1}{\sqrt{104}}(-38,17,25).
+\]
+Expansion of Newton's equations gives $g(t)=(54775/82944)t^4+O(t^5)$, and the field as a function of the test position is strictly increasing in the gap, with derivative $2\sum_i m_i/|x_i|^3=4$ at the origin initially. Its unique zero in the gap thus has expansion $Z(t)=-(54775/331776)t^4+O(t^5)$ by implicit differentiation. The computation is done in the script \texttt{collinear.py}.
+
+In the plane even order $5$ can fail, so $K(3)\geq6$. We will prove this in Section 7, with an example of $3$ bodies released from rest.
+
+\section{Three bodies on a line}
+
+For an Euler solution one can ask where a fourth particle of zero mass can be added while preserving the motion by similarities. See Perdomo \cite{perdomo} for this question. Here we want that particle to have zero acceleration. Theorem 1.3 allows us to start with a fixed shape even for rectilinear motion.
+
+\begin{thm}
+Up to relabeling, all collinear solutions with an inertial zero at the origin are obtained as follows. Choose $0<p<1$ and let $q>1$ be the unique root of
+\[
+           \frac{1}{(q-p)^2}+\frac{p}{(1+q)^2}=\frac{q}{(1+p)^2}.
+\]
+For an arbitrary $k>0$ take
+\[
+       m_2=k(q-q^{-2}),\qquad m_3=k(p^{-2}-p),\qquad m_1=p m_2+q m_3 .
+\]
+Then the positions are
+\[
+ (x_1,x_2,x_3)=(-h,ph,qh),\qquad
+ \ddot h=-\lambda\frac{h}{|h|^3},\qquad
+ \lambda=\frac{m_2}{(1+p)^2}+\frac{m_3}{(1+q)^2},
+\]
+where $h$ is any collision-free solution of this Kepler equation.
+\end{thm}
+\begin{proof}
+By Theorem 1.3 we may use the displayed positions for constants $0<p<q$. The center of mass condition and the field condition give, respectively,
+\[
+                 m_1=p m_2+q m_3,\qquad m_1=m_2/p^2+m_3/q^2 .
+\]
+Since $s-s^{-2}$ increases through zero at $1$, we must have $p<1<q$, with exactly the mass ratios stated.
+
+The equation at $-h$ is the given Kepler equation. At $ph$ we need
+\[
+              -\frac{m_1}{(1+p)^2}+\frac{m_3}{(q-p)^2}=-p\lambda .
+\]
+Substitute $m_1$ and cancel $m_3$ to obtain the equation for $q$. The left side of that equation decreases strictly from a value larger than the right side at $q=1$ to zero. The right side increases to infinity. This gives existence and uniqueness. The last equation of motion follows by cancellation of the internal forces, proving also the converse.
+\end{proof}
+
+There is a useful way of writing the whole family with rational functions. Take as parameter the ratio of the gaps
+\[
+ u=\frac{q-p}{1+p},\qquad q=u+(1+u)p .
+\]
+Multiplying the equation in Theorem 2.1 by $(1+p)^2$ gives $u^{-2}+p/(1+u)^2=q$, which is linear in $p$. Thus
+\[
+ p=\frac{(1-u^3)(1+u)^2}{u^3(u^2+3u+3)},\qquad
+ q=\frac{1+3u+3u^2}{u^3(u^2+3u+3)} .
+\]
+In particular $0<u<1$ since $p>0$. We take the part of this interval where $0<p<1<q$. This parametrization will simplify the calculation at infinity in Section 6.
+
+For $p=1/2$ and $k=1$ the root lies between $1$ and $2$, so $m_2<2<m_3<m_1$. Also $q-p<1+p$, giving unequal gaps. This is the example from the introduction, computed in the script \texttt{collinear.py}. Here is a picture of the whole family. For each $p$ we have the $3$ bodies on a vertical line, at $-1$, $p$ and $q$, with the zero at $0$. The areas of the disks are proportional to the masses, divided by their sum.
+
+\begin{center}
+\begin{tikzpicture}[x=10cm,y=1.05cm]
+\draw[brown] (0,-1)--(1,-1);
+\draw[brown] (0,0)--(1,1);
+\draw[brown] plot[smooth] coordinates {(0.001,1.001)(0.051,1.072)(0.101,1.143)(0.151,1.213)(0.201,1.284)(0.251,1.354)(0.300,1.425)(0.350,1.495)(0.400,1.565)(0.450,1.635)(0.500,1.705)(0.550,1.774)(0.600,1.844)(0.650,1.913)(0.700,1.982)(0.749,2.052)(0.799,2.121)(0.849,2.190)(0.899,2.258)(0.949,2.327)(0.999,2.395)};
+\draw[magenta,thick] (0,0)--(1,0);
+\fill[blue] (0.1,-1.000) circle (5.5pt);
+\fill[blue] (0.1,0.100) circle (0.3pt);
+\fill[blue] (0.1,1.142) circle (5.1pt);
+\fill[blue] (0.3,-1.000) circle (5.7pt);
+\fill[blue] (0.3,0.300) circle (1.4pt);
+\fill[blue] (0.3,1.424) circle (4.7pt);
+\fill[blue] (0.5,-1.000) circle (5.7pt);
+\fill[blue] (0.5,0.500) circle (2.6pt);
+\fill[blue] (0.5,1.704) circle (4.1pt);
+\fill[blue] (0.7,-1.000) circle (5.6pt);
+\fill[blue] (0.7,0.700) circle (3.7pt);
+\fill[blue] (0.7,1.983) circle (3.3pt);
+\fill[blue] (0.9,-1.000) circle (5.4pt);
+\fill[blue] (0.9,0.900) circle (4.8pt);
+\fill[blue] (0.9,2.259) circle (1.9pt);
+\node[left] at (0,-1) {\small $-1$};
+\node[left,magenta] at (0,0) {\small zero};
+\node[right] at (1,1) {\small $p$};
+\node[right] at (1,2.395) {\small $q(p)$};
+\end{tikzpicture}
+\end{center}
+
+At the $2$ ends of the family one of the masses disappears. In the plane we may choose $h(t)=(\cos(\sqrt\lambda t),\sin(\sqrt\lambda t))$. This gives a periodic example with no reflection symmetry interchanging the ends of the segment.
+
+How heavy can the largest body be? We have described the masses in terms of the shape. Let us turn the question around. Suppose we have $2$ bodies, of masses $a,b$. How heavy must a third body be, if we want to put it on the other side of the zero?
+
+\begin{thm}
+In the family of Theorem 2.1 the body alone on its side of the zero is heavier than the other $2$ together. Given the other $2$ masses in a prescribed order, there is exactly one choice for this largest mass. If the $2$ masses are different, interchanging them gives a different answer. The larger answer occurs when the lighter body is in the middle.
+\end{thm}
+\begin{proof}
+Put the bodies at $-1,p,q$ as before. We have
+\[
+ m_1=pm_2+qm_3=p^{-2}m_2+q^{-2}m_3 .
+\]
+Take the first sum twice and the second one once. Since $2x+x^{-2}>3$ for $x>0$, $x\ne1$, we obtain $m_1>m_2+m_3$.
+
+Write $r=m_2/(m_2+m_3)$ for the share of the middle body in the lighter pair. By Theorem 2.1 we have
+\[
+ r=\frac{q-q^{-2}}{q-q^{-2}+p^{-2}-p},\qquad
+ L(r)=\frac{m_1}{m_2+m_3}=rp+(1-r)q .
+\]
+As $p$ increases from $0$ to $1$, $q$ increases from $1$ to a number less than $5/2$. Indeed the difference between the left and right sides of the shape equation increases in $p$, decreases in $q$, and is negative at $(1,5/2)$. Thus $r$ increases strictly from $0$ to $1$ with positive derivative. This proves existence and uniqueness for a prescribed order.
+
+To compare the $2$ orders we have to compare $L(r)$ with $L(1-r)$. Both functions tend to $1$ at the ends. We divide out a common factor and show that
+\[
+                       H(r)=\frac{L(r)-1}{r(1-r)}
+\]
+has strictly negative derivative. Write $u=(q-p)/(1+p)$ as before. It decreases with $p$, since
+\[
+ u^{-2}-u=p\big(1+u-(1+u)^{-2}\big)
+\]
+has a decreasing left side and a right side increasing in both variables. Substituting for $r$ gives
+\[
+ L=\frac{p^2+pq+q^2}{p+q+p^2q^2},\qquad
+ H=\frac{u^2}{1+u}\cdot\frac{G(p,q)}{D(p)D(q)},
+\]
+where
+\[
+ D(x)=x+\frac1{1+x},\qquad
+ G(p,q)=p+q+pq+\frac1p+\frac1q+\left(\frac1p+\frac1q\right)^2 .
+\]
+Here $D$ increases and $G$ decreases in $p$ since
+\[
+ G_p=1+q-\frac{1+2/q}{p^2}-\frac2{p^3}<q-2-\frac2q<0 .
+\]
+As for $q$, write
+\[
+ \frac{G(p,q)}{D(q)}
+ =1+p\frac{1+q}{D(q)}
+ +\frac{1/p+(1/p+1/q)^2+1/(q(1+q))}{D(q)} .
+\]
+The last fraction decreases in $q$, and so does $(1+q)/D(q)=1+q/(1+q+q^2)$ for $q>1$. Thus $H'(r)<0$. For $r<1/2$ we obtain $L(r)>L(1-r)$, as claimed.
+\end{proof}
+
+Let us draw the answer, using as vertical coordinate the fraction of the total mass carried by the largest body,
+\[
+                     M(r)=\frac{L(r)}{1+L(r)} .
+\]
+For masses $a,b$ put $r=a/(a+b)$. The blue curve gives the answer with $a$ in the middle and the red curve with $b$ in the middle.
+
+\def\massgraph{
+(0.00000,0.00000)(0.00001,0.08068)(0.00005,0.16157)(0.00018,0.24262)(0.00043,0.32379)
+(0.00084,0.40505)(0.00147,0.48634)(0.00235,0.56763)(0.00354,0.64888)(0.00508,0.73003)
+(0.00704,0.81105)(0.00945,0.89189)(0.01238,0.97251)(0.01588,1.05286)(0.02001,1.13289)
+(0.02484,1.21255)(0.03042,1.29180)(0.03682,1.37058)(0.04411,1.44885)(0.05235,1.52656)
+(0.06163,1.60364)(0.07200,1.68006)(0.08355,1.75575)(0.09636,1.83067)(0.11050,1.90475)
+(0.12606,1.97794)(0.14312,2.05018)(0.16177,2.12142)(0.18210,2.19159)(0.20419,2.26064)
+(0.22814,2.32850)(0.25405,2.39511)(0.28201,2.46042)(0.31213,2.52435)(0.34449,2.58684)
+(0.37921,2.64782)(0.41638,2.70724)(0.45612,2.76502)(0.49852,2.82109)(0.54370,2.87538)
+(0.59176,2.92783)(0.64281,2.97836)(0.69697,3.02690)(0.75433,3.07338)(0.81501,3.11773)
+(0.87913,3.15987)(0.94677,3.19972)(1.01806,3.23722)(1.09310,3.27228)(1.17199,3.30483)
+(1.25484,3.33479)(1.34174,3.36209)(1.43279,3.38664)(1.52809,3.40837)(1.62772,3.42720)
+(1.73177,3.44306)(1.84033,3.45586)(1.95346,3.46552)(2.07125,3.47197)(2.19375,3.47513)
+(2.32103,3.47493)(2.45313,3.47127)(2.59011,3.46409)(2.73201,3.45331)(2.87885,3.43886)
+(3.03065,3.42066)(3.18744,3.39864)(3.34922,3.37272)(3.51598,3.34284)(3.68771,3.30892)
+(3.86439,3.27090)(4.04599,3.22871)(4.23247,3.18228)(4.42378,3.13156)(4.61986,3.07649)
+(4.82064,3.01701)(5.02604,2.95306)(5.23597,2.88459)(5.45033,2.81156)(5.66902,2.73391)
+(5.89192,2.65161)(6.11891,2.56462)(6.34986,2.47290)(6.58463,2.37642)(6.82306,2.27515)
+(7.06502,2.16907)(7.31034,2.05817)(7.55885,1.94243)(7.81039,1.82183)(8.06479,1.69638)
+(8.32187,1.56608)(8.58144,1.43092)(8.84334,1.29093)(9.10737,1.14612)(9.37335,0.99650)
+(9.64110,0.84212)(9.91043,0.68300)(10.18117,0.51918)(10.45313,0.35070)(10.72613,0.17763)
+(11.00000,0.00000)}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \y/\l in {0/0.50,.88/0.52,1.76/0.54,2.64/0.56,3.52/0.58}{
+\draw[black!14] (0,\y)--(11,\y);
+\node[left] at (0,\y) {$\l$};}
+\foreach \x/\l in {0/0,2.75/0.25,5.5/0.50,8.25/0.75,11/1}{
+\draw[black!14] (\x,0)--(\x,3.52);
+\node[below] at (\x,0) {$\l$};}
+\draw[black!60,->] (0,0)--(11.45,0) node[right] {$r$};
+\draw[black!60,->] (0,0)--(0,3.99);
+\draw[ocean,line width=1.1pt] plot coordinates {\massgraph};
+\begin{scope}[xshift=11cm,xscale=-1]
+\draw[coral,line width=1.1pt] plot coordinates {\massgraph};
+\end{scope}
+\foreach \x in {0,11}{\draw[black,fill=white] (\x,0) circle (1.7pt);}
+\fill (5.5,2.794197) circle (1.7pt);
+\node[above,ocean] at (2.28,3.56) {$M(r)$};
+\node[above,coral] at (8.72,3.56) {$M(1-r)$};
+\node[below] at (5.5,2.65) {$\frac{\Lambda}{2+\Lambda}$};
+\end{tikzpicture}
+\end{center}
+
+At the crossing, put $\Lambda=2L(1/2)=2.58194845\ldots$. The largest body is $\Lambda$ times as heavy as either of the other $2$. At $r=1/2$ we have $L'(1/2)=H'(1/2)/4<0$, so the curves cross with different tangents. The crossing corresponds to $p=0.65768\ldots$, $q=1.92426\ldots$. For the masses of the example in the introduction, $r=0.27988\ldots$ on the blue curve. How high do the curves go?
+
+\begin{thm}
+The fraction $M(r)$ has just one maximum, at $r=0.20446\ldots$. For the collinear motions admitting an inertial zero, the exact range of the largest fraction of the total mass is
+\[
+             \frac12<M\leq M_*,\qquad 0.5789877737<M_*<0.5789877739 .
+\]
+The maximum is attained by a unique shape up to labeling and scaling.
+\end{thm}
+\begin{proof}
+We first check that $q$ is a strictly concave function of $p$. Put
+\[
+ A(u)=\frac1{1+p}=\frac{u^3(u^2+3u+3)}{D},\qquad
+ D=u^4+2u^3+u^2+2u+1.
+\]
+We have $q=(1+u)(1+p)-1$. Thus the slope and its derivative in $u$ are
+\[
+ \frac{dq}{dp}=1+u-\frac{A}{A'},\qquad
+ \frac{d}{du}\left(\frac{dq}{dp}\right)=\frac{AA''}{(A')^2}.
+\]
+The last expression is positive, since differentiation gives
+\[
+ D^3 A''=2u(1-u)(9u^6+45u^5+112u^4+151u^3+112u^2+45u+9).
+\]
+Since $u$ decreases with $p$, this proves the concavity.
+
+Now view $L$ as the rational function of $p,q$ found in the previous proof. With $B=p+q+p^2q^2$ we have
+\[
+ B^2 L_p=-p(p+2q)(q^3-1),\qquad B^2 L_q=q(2p+q)(1-p^3).
+\]
+Hence $L$ increases along our family precisely when
+\[
+ \frac{dq}{dp}>\frac{q^3-1}{1-p^3}\cdot\frac{x(x+2)}{2x+1},\qquad x=p/q .
+\]
+Here $x$ increases since $q/p=1+u(1+1/p)$ decreases. So the right side increases strictly from $0$ to infinity, while the left side decreases and stays positive. Equality determines a unique maximum.
+
+For the numerical bounds put $a=0.82073369671$, $b=0.82073369672$. The last inequality fails at $u=a$ and holds at $u=b$. Thus the maximizing parameter lies between them. Both $p,q$ decrease in $u$, and $L_p<0<L_q$. Evaluating $L/(1+L)$ at $(p(a),q(b))$ and $(p(b),q(a))$ gives the bounds in the statement. All these checks use rational numbers only, as in \texttt{masses.py}.
+\end{proof}
+
+At the maximum the normalized masses, in order along the line, are approximately
+\[
+                         (0.57899,\ 0.08608,\ 0.33493).
+\]
+The body in the middle is by far the lightest of the $3$.
+
+
+We began with $2$ given masses and looked for a third, heavier than both. Let us now drop the last requirement.
+
+\begin{cor}
+Given $0<a<b$, there are exactly $4$ choices of $c>0$ for which the masses $a,b,c$ admit a collinear motion with an inertial zero, except when $b/a=\Lambda$, when there are $3$. For $a=b$ the only choice is $c=\Lambda a$.
+\end{cor}
+\begin{proof}
+Suppose $a<b$. Theorem 2.2 gives $2$ choices with $c>a+b$. In every other case $b$ must be the largest mass, so $c<b-a$. According as $a$ is the middle body or the outer one of the lighter pair, we must solve
+\[
+ \frac ba=\frac{m_1}{m_2}=p+\frac{p^{-2}-p}{1-q^{-3}},
+ \qquad\text{or}\qquad
+ \frac ba=\frac{m_1}{m_3}=q+\frac{p(q-q^{-2})}{p^{-2}-p}.
+\]
+As $p$ increases from $0$ to $1$, the first expression decreases from infinity to $1$. Indeed the numerator of the fraction has derivative less than $-1$ and the denominator increases while staying below $1$. The second expression increases from $1$ to infinity. Thus each equation determines a unique shape and hence a unique $c$. By Theorem 2.2 the answers coincide precisely when $c=a$, that is, when $b/a=\Lambda$. For $a=b$ the third body must be the heaviest, which gives the last assertion.
+\end{proof}
+
+\section{Triangles in motion}
+
+What changes when the $3$ bodies form a triangle? Put the zero at the origin. There is a simple way to read off whether it is also the center of mass. The origin is a positive weighted average of the vertices, so it lies in their plane. The $3$ vectors have a unique linear relation up to scale. Comparing the coefficients $m_i$ and $m_i/|x_i|^3$ shows that at a zero
+\[
+           \sum_i m_ix_i=0\quad\Longleftrightarrow\quad
+           |x_1|=|x_2|=|x_3|.
+\]
+At a single instant this allows many triangles. The equations of motion are much more restrictive.
+
+\begin{thm}
+In dimension $2$ or $3$, suppose that the center of mass of a Newtonian triple is a gravitational zero throughout an interval. If the bodies are noncollinear at one time, then they have equal masses and form an equilateral triangle throughout the interval. Conversely every equilateral motion of equal masses has this property.
+\end{thm}
+\begin{proof}
+Put the center of mass at the origin and work on a noncollinear subinterval. Write $r$ for the common radius. The unit vectors $x_i/r$ have constant pairwise scalar products by squaring $m_ix_i+m_jx_j=-m_kx_k$. Thus $x_i=Uu_i$ for fixed unit vectors $u_i\in\mathbb R^2$ and a time-dependent matrix $U$ with $U^tU=r^2I$.
+
+Define a constant linear map $B$ of the plane by
+\[
+ Bu_i=\sum_{j\ne i}m_j\frac{u_i-u_j}{|u_i-u_j|^3}.
+\]
+It is well defined since the right sides respect the sole relation $\sum m_iu_i=0$. With $S=\sum m_i u_i u_i^t$ we have
+\[
+ BS=\sum_{i<j}m_im_j\frac{(u_i-u_j)(u_i-u_j)^t}{|u_i-u_j|^3}.
+\]
+Both $S$ and $BS$ are positive definite symmetric matrices. In particular $S^{-1/2}BS^{1/2}=S^{-1/2}(BS)S^{-1/2}$ is symmetric and positive definite. Thus $B$ has a basis of eigenvectors with positive eigenvalues.
+
+Newton's equations give $\ddot U=-UB/r^3$. For a unit eigenvector $v$ of $B$ with eigenvalue $\lambda$, the vector $y=Uv$ has length $r$ and satisfies $\ddot y=-\lambda y/r^3$. Its angular momentum has constant norm $l$ and
+\[
+                       \ddot r=l^2/r^3-\lambda/r^2 .
+\]
+If $r$ varies, comparison for the $2$ eigenvectors forces equal eigenvalues. If $r$ is constant, distinct eigenvalues would give $2$ circles with distinct frequencies and constant mutual scalar product. Expanding this product at the sum and difference frequencies forces every sine and cosine vector of one circle to be orthogonal to both vectors of the other. In particular, $2$ orthogonal planes require dimension at least $4$.
+
+Thus $B=\lambda I$. Since $u_i=\sum_{j\ne i}m_j(u_i-u_j)/\sum_jm_j$, comparison in the basis of the $2$ sides at $u_i$ gives equal lengths. The circumcenter of an equilateral triangle has equal barycentric coordinates, proving equality of the masses. Analyticity extends the result and the converse follows by summation.
+\end{proof}
+
+What happens to the proof in dimension $4$? The $2$ orthogonal planes are now available. However, the condition that the mutual scalar products be constant tells us something else about the triangle.
+
+\begin{thm}
+Suppose that the center of mass of a Newtonian triple in $\mathbb R^d$ is a gravitational zero throughout an interval. If the bodies form a triangle and the masses are not all equal, then $d\geq4$, the triangle is rigid and isosceles, and the masses at the ends of its base are equal.
+\end{thm}
+\begin{proof}
+Use $U,B,u_i$ from the proof of Theorem 3.1. The scalar case $B=\lambda I$ gives an equilateral triangle and equal masses, in any dimension. So $B$ has distinct eigenvalues, $r$ is constant, and the images under $U$ of the $2$ eigenvectors move on circles in orthogonal planes. Since $U^tU=r^2I$, the eigenvectors themselves are orthogonal. Thus $B$ is symmetric.
+
+Let $a,b,c$ be the squared side lengths of the unit radius triangle, opposite $u_1,u_2,u_3$ respectively. Taking the scalar product of $\sum_i m_i u_i=0$ with $u_1-u_2$ gives
+\[
+                        (m_1-m_2)c=m_3(b-a).
+\]
+On the other hand, using $u_1\cdot u_2=1-c/2$ and the other $2$ similar formulas gives
+\[
+\begin{aligned}
+ 2u_1\cdot Bu_2&=-m_1c\,c^{-3/2}+m_3(b-c)a^{-3/2},\\
+ 2u_2\cdot Bu_1&=-m_2c\,c^{-3/2}+m_3(a-c)b^{-3/2}.
+\end{aligned}
+\]
+Subtracting and using the first identity we obtain
+\[
+                  (b-c)a^{-3/2}+(c-a)b^{-3/2}+(a-b)c^{-3/2}=0 .
+\]
+This says that the $3$ points on the graph of $x\mapsto x^{-3/2}$ with abscissas $a,b,c$ are collinear. By strict convexity $2$ abscissas must coincide. Say $a=b$. Then $m_1=m_2$ by the same first identity.
+\end{proof}
+
+Thus an elementary property of the graph of a function rules out all the scalene triangles. For the isosceles ones we still have to check which shapes work, and how they move.
+
+We now have room for the $2$ circles in dimension $4$. Take the masses to be $1,1,\mu$, choosing the unit of mass and adjusting the unit of time. Also take the circumradius to be $1$ when it is constant. The center of mass equation gives $x_1+x_2=-\mu x_3$. Thus the distance from the origin to the midpoint of the base is $\mu/2$, and the shape is determined.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\foreach \offset/\c/\val in {0/.25/0.5,4.7/.5/1,9.4/.9/1.8}{
+\begin{scope}[shift={(\offset,0)},scale=1.65]
+\pgfmathsetmacro{\s}{sqrt(1-\c*\c)}
+\draw[black!32] (0,0) circle (1);
+\filldraw[fill=ocean!5,draw=ocean,thick] (-\s,\c)--(\s,\c)--(0,-1)--cycle;
+\draw[black!50,dashed] (0,-1)--(0,\c);
+\draw[coral,thick] (0,0)--(0,\c);
+\fill[ocean] (\s,\c) circle (2.5pt);
+\fill[ocean] (-\s,\c) circle (2.5pt);
+\fill[ocean] (0,-1) circle [radius={2.5*sqrt(\val)*1pt}];
+\fill[magenta] (0,0) circle (1.7pt);
+\node[below] at (0,-1.09) {$\mu=\val$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+
+In each picture the top $2$ masses are $1$, the lower one is $\mu$, and the magenta point is both the center of mass and the center of the circle. The red segment has length $\mu/2$. We use the same picture in a plane which moves in $\mathbb R^4$.
+
+\begin{thm}
+For $0<\mu<2$, put $c=\mu/2$, $s=\sqrt{1-c^2}$. Let $e(t),f(t)$ describe unit circles centered at the origin in orthogonal planes, at constant angular speeds given by
+\[
+ \omega_e^2=\frac{1}{\sqrt{2+\mu}},\qquad
+ \omega_f^2=\frac{2}{(4-\mu^2)^{3/2}}+\frac{\mu}{(2+\mu)^{3/2}} .
+\]
+Then the positions
+\[
+             x_1=ce+sf,\qquad x_2=ce-sf,\qquad x_3=-e
+\]
+give a Newtonian motion of masses $1,1,\mu$ with the center of mass permanently at a gravitational zero. If the masses are not all equal, these are all the noncollinear solutions with this property in the frame of the center of mass, up to labeling, choice of units and an isometric inclusion into the ambient space.
+\end{thm}
+\begin{proof}
+All radii are $1$ and the weighted sum is zero. The base has length $2s$ and the other sides have length $\sqrt{2+\mu}$. At $x_3$ the acceleration is $2(1+c)e/(2+\mu)^{3/2}$. At $x_1$ it is
+\[
+        -\frac{\mu(1+c)}{(2+\mu)^{3/2}}e
+        -\left(\frac{2}{(2s)^3}+\frac{\mu}{(2+\mu)^{3/2}}\right)sf .
+\]
+The remaining equation follows by symmetry. This gives the stated speeds. Equating the squared side lengths gives $\mu=1$ in the stated range.
+
+Conversely, by Theorem 3.2 we can take the masses to be $1,1,\mu$ and the common radius to be $1$, with the origin at the center of mass. Since $|x_1+x_2|=\mu$ and the triangle is nondegenerate, $0<\mu<2$. Put $e=-x_3$ and $f=(x_1-x_2)/(2s)$. These are orthogonal unit vectors. The same computation gives
+\[
+                  \ddot e=-\omega_e^2 e,\qquad \ddot f=-\omega_f^2 f .
+\]
+The unit length condition makes each solution a circle. The frequencies are different for $\mu\ne1$, and $e\cdot f=0$ makes their planes orthogonal by the argument of Theorem 3.1.
+\end{proof}
+
+For the general theory of relative equilibria in dimension $4$ see Albouy and Dullin \cite[Theorem 17]{albouy}. In their isosceles family with masses $1,1,\mu$ the ratio of the base to either of the equal sides is a free parameter. Here the zero condition selects precisely the ratio
+\[
+                         \frac{2s}{\sqrt{2+\mu}}=\sqrt{2-\mu}.
+\]
+When do the $2$ circles return simultaneously to their initial positions?
+
+\begin{prop}
+The ratio $\rho=\omega_f/\omega_e$ increases strictly from $2^{-3/4}$ to infinity as $\mu$ increases from $0$ to $2$. The set of $\mu$ giving periodic motions in Theorem 3.3 is countable and dense in $(0,2)$. For every other $\mu$ the first body has a whole torus as the closure of its trajectory.
+\end{prop}
+\begin{proof}
+We have
+\[
+ \rho^2=\frac{\mu+2/(2-\mu)^{3/2}}{2+\mu},\qquad
+ (2+\mu)^2\frac{d\rho^2}{d\mu}=2+\frac{2+5\mu}{(2-\mu)^{5/2}}>0 .
+\]
+The endpoint values follow, and $\rho=1$ occurs at $\mu=1$. The motion is periodic precisely when $\rho$ is rational, since we can recover both circles from the positions. Otherwise, each time $e$ returns to a given point, the argument of $f$ has advanced by $2\pi\rho$. These returns are dense on its circle by irrational rotation. The projection of $x_1$ onto each plane recovers the corresponding circular motion, with radii $c,s$. This gives the product of the $2$ circles.
+\end{proof}
+
+Here are $2$ views of the first body. We take one coordinate in each plane, divide by the corresponding radius and put $\theta=\omega_e t$. The pictures show
+\[
+              \big(\cos\theta,\cos(\rho\theta+\pi/5)\big)
+\]
+for $2$ turns on the left and $10$ turns on the right. The first curve closes. The second eventually comes arbitrarily close to every point of the square.
+
+\def\closedcurve{
+(1.00000,0.80902)(0.99144,0.67880)(0.96593,0.52250)(0.92388,0.34612)(0.86603,0.15643)
+(0.79335,-0.03926)(0.70711,-0.23345)(0.60876,-0.41866)(0.50000,-0.58779)(0.38268,-0.73432)
+(0.25882,-0.85264)(0.13053,-0.93819)(0.00000,-0.98769)(-0.13053,-0.99923)(-0.25882,-0.97237)
+(-0.38268,-0.90814)(-0.50000,-0.80902)(-0.60876,-0.67880)(-0.70711,-0.52250)(-0.79335,-0.34612)
+(-0.86603,-0.15643)(-0.92388,0.03926)(-0.96593,0.23345)(-0.99144,0.41866)(-1.00000,0.58779)
+(-0.99144,0.73432)(-0.96593,0.85264)(-0.92388,0.93819)(-0.86603,0.98769)(-0.79335,0.99923)
+(-0.70711,0.97237)(-0.60876,0.90814)(-0.50000,0.80902)(-0.38268,0.67880)(-0.25882,0.52250)
+(-0.13053,0.34612)(-0.00000,0.15643)(0.13053,-0.03926)(0.25882,-0.23345)(0.38268,-0.41866)
+(0.50000,-0.58779)(0.60876,-0.73432)(0.70711,-0.85264)(0.79335,-0.93819)(0.86603,-0.98769)
+(0.92388,-0.99923)(0.96593,-0.97237)(0.99144,-0.90814)(1.00000,-0.80902)(0.99144,-0.67880)
+(0.96593,-0.52250)(0.92388,-0.34612)(0.86603,-0.15643)(0.79335,0.03926)(0.70711,0.23345)
+(0.60876,0.41866)(0.50000,0.58779)(0.38268,0.73432)(0.25882,0.85264)(0.13053,0.93819)
+(0.00000,0.98769)(-0.13053,0.99923)(-0.25882,0.97237)(-0.38268,0.90814)(-0.50000,0.80902)
+(-0.60876,0.67880)(-0.70711,0.52250)(-0.79335,0.34612)(-0.86603,0.15643)(-0.92388,-0.03926)
+(-0.96593,-0.23345)(-0.99144,-0.41866)(-1.00000,-0.58779)(-0.99144,-0.73432)(-0.96593,-0.85264)
+(-0.92388,-0.93819)(-0.86603,-0.98769)(-0.79335,-0.99923)(-0.70711,-0.97237)(-0.60876,-0.90814)
+(-0.50000,-0.80902)(-0.38268,-0.67880)(-0.25882,-0.52250)(-0.13053,-0.34612)(-0.00000,-0.15643)
+(0.13053,0.03926)(0.25882,0.23345)(0.38268,0.41866)(0.50000,0.58779)(0.60876,0.73432)
+(0.70711,0.85264)(0.79335,0.93819)(0.86603,0.98769)(0.92388,0.99923)(0.96593,0.97237)
+(0.99144,0.90814)(1.00000,0.80902)}
+\def\densecurve{
+(1.00000,0.80902)(0.99144,0.68700)(0.96593,0.54151)(0.92388,0.37752)(0.86603,0.20063)
+(0.79335,0.01688)(0.70711,-0.16745)(0.60876,-0.34606)(0.50000,-0.51283)(0.38268,-0.66209)
+(0.25882,-0.78872)(0.13053,-0.88840)(0.00000,-0.95772)(-0.13053,-0.99431)(-0.25882,-0.99693)
+(-0.38268,-0.96548)(-0.50000,-0.90103)(-0.60876,-0.80580)(-0.70711,-0.68303)(-0.79335,-0.53693)
+(-0.86603,-0.37247)(-0.92388,-0.19528)(-0.96593,-0.01143)(-0.99144,0.17282)(-1.00000,0.35116)
+(-0.99144,0.51751)(-0.96593,0.66616)(-0.92388,0.79206)(-0.86603,0.89089)(-0.79335,0.95927)
+(-0.70711,0.99488)(-0.60876,0.99649)(-0.50000,0.96404)(-0.38268,0.89866)(-0.25882,0.80256)
+(-0.13053,0.67904)(-0.00000,0.53232)(0.13053,0.36741)(0.25882,0.18994)(0.38268,0.00598)
+(0.50000,-0.17819)(0.60876,-0.35626)(0.70711,-0.52216)(0.79335,-0.67022)(0.86603,-0.79537)
+(0.92388,-0.89335)(0.96593,-0.96080)(0.99144,-0.99541)(1.00000,-0.99601)(0.99144,-0.96258)
+(0.96593,-0.89625)(0.92388,-0.79930)(0.86603,-0.67503)(0.79335,-0.52770)(0.70711,-0.36233)
+(0.60876,-0.18458)(0.50000,-0.00053)(0.38268,0.18354)(0.25882,0.36135)(0.13053,0.52680)
+(0.00000,0.67425)(-0.13053,0.79866)(-0.25882,0.89578)(-0.38268,0.96229)(-0.50000,0.99592)
+(-0.60876,0.99551)(-0.70711,0.96109)(-0.79335,0.89382)(-0.86603,0.79601)(-0.92388,0.67100)
+(-0.96593,0.52306)(-0.99144,0.35725)(-1.00000,0.17923)(-0.99144,-0.00492)(-0.96593,-0.18890)
+(-0.92388,-0.36642)(-0.86603,-0.53142)(-0.79335,-0.67827)(-0.70711,-0.80193)(-0.60876,-0.89819)
+(-0.50000,-0.96376)(-0.38268,-0.99640)(-0.25882,-0.99498)(-0.13053,-0.95957)(-0.00000,-0.89137)
+(0.13053,-0.79270)(0.25882,-0.66695)(0.38268,-0.51841)(0.50000,-0.35215)(0.60876,-0.17386)
+(0.70711,0.01037)(0.79335,0.19425)(0.86603,0.37149)(0.92388,0.53603)(0.96593,0.68226)
+(0.99144,0.80518)(1.00000,0.90058)(0.99144,0.96520)(0.96593,0.99684)(0.92388,0.99442)
+(0.86603,0.95802)(0.79335,0.88888)(0.70711,0.78937)(0.60876,0.66288)(0.50000,0.51374)
+(0.38268,0.34705)(0.25882,0.16849)(0.13053,-0.01582)(0.00000,-0.19959)(-0.13053,-0.37654)
+(-0.25882,-0.54062)(-0.38268,-0.68623)(-0.50000,-0.80839)(-0.60876,-0.90293)(-0.70711,-0.96661)
+(-0.79335,-0.99726)(-0.86603,-0.99383)(-0.92388,-0.95645)(-0.96593,-0.88637)(-0.99144,-0.78601)
+(-1.00000,-0.65879)(-0.99144,-0.50906)(-0.96593,-0.34193)(-0.92388,-0.16312)(-0.86603,0.02127)
+(-0.79335,0.20493)(-0.70711,0.38158)(-0.60876,0.54520)(-0.50000,0.69019)(-0.38268,0.81159)
+(-0.25882,0.90526)(-0.13053,0.96799)(0.00000,0.99765)(0.13053,0.99322)(0.25882,0.95484)
+(0.38268,0.88384)(0.50000,0.78263)(0.60876,0.65468)(0.70711,0.50436)(0.79335,0.33681)
+(0.86603,0.15774)(0.92388,-0.02672)(0.96593,-0.21026)(0.99144,-0.38662)(1.00000,-0.54976)
+(0.99144,-0.69412)(0.96593,-0.81476)(0.92388,-0.90756)(0.86603,-0.96935)(0.79335,-0.99801)
+(0.70711,-0.99257)(0.60876,-0.95321)(0.50000,-0.88127)(0.38268,-0.77923)(0.25882,-0.65055)
+(0.13053,-0.49965)(0.00000,-0.33167)(-0.13053,-0.15236)(-0.25882,0.03216)(-0.38268,0.21558)
+(-0.50000,0.39164)(-0.60876,0.55431)(-0.70711,0.69803)(-0.79335,0.81791)(-0.86603,0.90984)
+(-0.92388,0.97067)(-0.96593,0.99834)(-0.99144,0.99189)(-1.00000,0.95155)(-0.99144,0.87869)
+(-0.96593,0.77580)(-0.92388,0.64641)(-0.86603,0.49492)(-0.79335,0.32652)(-0.70711,0.14697)
+(-0.60876,-0.03761)(-0.50000,-0.22090)(-0.38268,-0.39664)(-0.25882,-0.55883)(-0.13053,-0.70193)
+(0.00000,-0.82103)(0.13053,-0.91208)(0.25882,-0.97197)(0.38268,-0.99864)(0.50000,-0.99118)
+(0.60876,-0.94986)(0.70711,-0.87607)(0.79335,-0.77235)(0.86603,-0.64224)(0.92388,-0.49018)
+(0.96593,-0.32137)(0.99144,-0.14158)(1.00000,0.04305)(0.99144,0.22621)(0.96593,0.40164)
+(0.92388,0.56334)(0.86603,0.70580)(0.79335,0.82413)(0.70711,0.91430)(0.60876,0.97323)
+(0.50000,0.99891)(0.38268,0.99044)(0.25882,0.94814)(0.13053,0.87343)(0.00000,0.76888)
+(-0.13053,0.63805)(-0.25882,0.48542)(-0.38268,0.31620)(-0.50000,0.13618)(-0.60876,-0.04850)
+(-0.70711,-0.23152)(-0.79335,-0.40662)(-0.86603,-0.56784)(-0.92388,-0.70965)(-0.96593,-0.82721)
+(-0.99144,-0.91650)(-1.00000,-0.97447)(-0.99144,-0.99915)(-0.96593,-0.98968)(-0.92388,-0.94639)
+(-0.86603,-0.87076)(-0.79335,-0.76538)(-0.70711,-0.63385)(-0.60876,-0.48065)(-0.50000,-0.31103)
+(-0.38268,-0.13078)(-0.25882,0.05394)(-0.13053,0.23681)(-0.00000,0.41160)(0.13053,0.57231)
+(0.25882,0.71348)(0.38268,0.83026)(0.50000,0.91866)(0.60876,0.97568)(0.70711,0.99936)
+(0.79335,0.98888)(0.86603,0.94462)(0.92388,0.86807)(0.96593,0.76186)(0.99144,0.62962)
+(1.00000,0.47586)(0.99144,0.30584)(0.96593,0.12537)(0.92388,-0.05938)(0.86603,-0.24211)
+(0.79335,-0.41656)(0.70711,-0.57677)(0.60876,-0.71728)(0.50000,-0.83328)(0.38268,-0.92080)
+(0.25882,-0.97686)(0.13053,-0.99954)(-0.00000,-0.98806)(-0.13053,-0.94281)(-0.25882,-0.86535)
+(-0.38268,-0.75832)(-0.50000,-0.62538)(-0.60876,-0.47106)(-0.70711,-0.30065)(-0.79335,-0.11997)
+(-0.86603,0.06482)(-0.92388,0.24739)(-0.96593,0.42151)(-0.99144,0.58122)(-1.00000,0.72107)
+(-0.99144,0.83628)(-0.96593,0.92292)(-0.92388,0.97801)(-0.86603,0.99969)(-0.79335,0.98720)
+(-0.70711,0.94098)(-0.60876,0.86261)(-0.50000,0.75476)(-0.38268,0.62112)(-0.25882,0.46625)
+(-0.13053,0.29545)(-0.00000,0.11455)(0.13053,-0.07026)(0.25882,-0.25267)(0.38268,-0.42644)
+(0.50000,-0.58564)(0.60876,-0.72483)(0.70711,-0.83926)(0.79335,-0.92500)(0.86603,-0.97913)
+(0.92388,-0.99981)(0.96593,-0.98632)(0.99144,-0.93913)(1.00000,-0.85984)(0.99144,-0.75117)
+(0.96593,-0.61684)(0.92388,-0.46142)(0.86603,-0.29024)(0.79335,-0.10914)(0.70711,0.07569)
+(0.60876,0.25793)(0.50000,0.43136)(0.38268,0.59005)(0.25882,0.72858)(0.13053,0.84221)
+(-0.00000,0.92706)(-0.13053,0.98023)(-0.25882,0.99990)(-0.38268,0.98541)(-0.50000,0.93724)
+(-0.60876,0.85705)(-0.70711,0.74756)(-0.79335,0.61254)(-0.86603,0.45658)(-0.92388,0.28502)
+(-0.96593,0.10372)(-0.99144,-0.08112)(-1.00000,-0.26320)(-0.99144,-0.43627)(-0.96593,-0.59444)
+(-0.92388,-0.73230)(-0.86603,-0.84513)(-0.79335,-0.92909)(-0.70711,-0.98129)(-0.60876,-0.99996)
+(-0.50000,-0.98446)(-0.38268,-0.93533)(-0.25882,-0.85423)(-0.13053,-0.74393)(-0.00000,-0.60822)
+(0.13053,-0.45173)(0.25882,-0.27979)(0.38268,-0.09830)(0.50000,0.08655)(0.60876,0.26845)
+(0.70711,0.44117)(0.79335,0.59882)(0.86603,0.73600)(0.92388,0.84803)(0.96593,0.93109)
+(0.99144,0.98233)(1.00000,0.99999)(0.99144,0.98349)(0.96593,0.93338)(0.92388,0.85138)
+(0.86603,0.74028)(0.79335,0.60389)(0.70711,0.44686)(0.60876,0.27456)(0.50000,0.09287)
+(0.38268,-0.09198)(0.25882,-0.27369)(0.13053,-0.44605)(0.00000,-0.60317)(-0.13053,-0.73968)
+(-0.25882,-0.85091)(-0.38268,-0.93306)(-0.50000,-0.98333)(-0.60876,-1.00000)(-0.70711,-0.98249)
+(-0.79335,-0.93141)(-0.86603,-0.84851)(-0.92388,-0.73661)(-0.96593,-0.59953)(-0.99144,-0.44198)
+(-1.00000,-0.26931)(-0.99144,-0.08745)(-0.96593,0.09741)(-0.92388,0.27893)(-0.86603,0.45092)
+(-0.79335,0.60751)(-0.70711,0.74333)(-0.60876,0.85376)(-0.50000,0.93501)(-0.38268,0.98431)
+(-0.25882,0.99997)(-0.13053,0.98146)(-0.00000,0.92942)(0.13053,0.84561)(0.25882,0.73291)
+(0.38268,0.59516)(0.50000,0.43708)(0.60876,0.26406)(0.70711,0.08202)(0.79335,-0.10283)
+(0.86603,-0.28416)(0.92388,-0.45578)(0.96593,-0.61183)(0.99144,-0.74697)(1.00000,-0.85658)
+(0.99144,-0.93693)(0.96593,-0.98525)(0.92388,-0.99991)(0.86603,-0.98040)(0.79335,-0.92739)
+(0.70711,-0.84269)(0.60876,-0.72919)(0.50000,-0.59078)(0.38268,-0.43217)(0.25882,-0.25880)
+(0.13053,-0.07659)(0.00000,0.10825)(-0.13053,0.28938)(-0.25882,0.46063)(-0.38268,0.61613)
+(-0.50000,0.75058)(-0.60876,0.85938)(-0.70711,0.93882)(-0.79335,0.98617)(-0.86603,0.99983)
+(-0.92388,0.97932)(-0.96593,0.92534)(-0.99144,0.83974)(-1.00000,0.72545)(-0.99144,0.58637)
+(-0.96593,0.42725)(-0.92388,0.25353)(-0.86603,0.07115)(-0.79335,-0.11366)(-0.70711,-0.29459)
+(-0.60876,-0.46546)(-0.50000,-0.62041)(-0.38268,-0.75417)(-0.25882,-0.86216)(-0.13053,-0.94068)
+(0.00000,-0.98706)(0.13053,-0.99971)(0.25882,-0.97820)(0.38268,-0.92326)(0.50000,-0.83677)
+(0.60876,-0.72169)(0.70711,-0.58195)(0.79335,-0.42232)(0.86603,-0.24826)(0.92388,-0.06571)
+(0.96593,0.11908)(0.99144,0.29980)(1.00000,0.47027)(0.99144,0.62468)(0.96593,0.75774)
+(0.92388,0.86490)(0.86603,0.94252)(0.79335,0.98792)(0.70711,0.99956)(0.60876,0.97705)
+(0.50000,0.92115)(0.38268,0.83378)(0.25882,0.71791)(0.13053,0.57751)(0.00000,0.41737)
+(-0.13053,0.24298)(-0.25882,0.06028)(-0.38268,-0.12448)(-0.50000,-0.30499)(-0.60876,-0.47507)
+(-0.70711,-0.62892)(-0.79335,-0.76128)(-0.86603,-0.86763)(-0.92388,-0.94432)(-0.96593,-0.98875)
+(-0.99144,-0.99939)(-1.00000,-0.97588)(-0.99144,-0.91902)(-0.96593,-0.83076)(-0.92388,-0.71410)
+(-0.86603,-0.57305)(-0.79335,-0.41241)(-0.70711,-0.23769)(-0.60876,-0.05484)(-0.50000,0.12989)
+(-0.38268,0.31018)(-0.25882,0.47986)(-0.13053,0.63315)(-0.00000,0.76480)(0.13053,0.87032)
+(0.25882,0.94610)(0.38268,0.98955)(0.50000,0.99918)(0.60876,0.97467)(0.70711,0.91686)
+(0.79335,0.82771)(0.86603,0.71028)(0.92388,0.56858)(0.96593,0.40744)(0.99144,0.23239)
+(1.00000,0.04939)}
+\begin{center}
+\begin{tikzpicture}[x=2.65cm,y=2.1cm,font=\small]
+\foreach \dx in {0,2.7}{
+\begin{scope}[shift={(\dx,0)}]
+\fill[black!2] (-1,-1) rectangle (1,1);
+\draw[black!22] (-1,0)--(1,0) (0,-1)--(0,1);
+\draw[black!35] (-1,-1) rectangle (1,1);
+\end{scope}}
+\draw[ocean,line width=.9pt, line join=round] plot coordinates {\closedcurve};
+\node[below] at (0,-1.05) {$\rho=3/2,\quad\mu=1.54073\ldots$};
+\begin{scope}[shift={(2.7,0)}]
+\draw[jade,line width=.45pt,line join=round] plot coordinates {\densecurve};
+\node[below] at (0,-1.05) {$\rho=\sqrt{2},\quad\mu=1.48991\ldots$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+
+There is more freedom when the masses are equal. We can now change the size of the triangle and even have a moving plane at the same time.
+
+\begin{prop}
+Let $u_1,u_2,u_3$ be the unit vectors of a centered equilateral triangle in $\mathbb R^2$. All equilateral motions of $3$ equal masses $m$ with center of mass at the origin are given by
+\[
+                   x_i(t)=f(t)Eu_i+g(t)Fu_i ,
+\]
+where $E,F:\mathbb R^2\to\mathbb R^d$ are linear isometries, $E^tF$ is skew-symmetric, and $(f,g)$ is a collision-free planar Kepler motion with parameter $m/\sqrt3$.
+\end{prop}
+\begin{proof}
+In the notation of Theorem 3.1 we have $B=(m/\sqrt3)I$. For the proposed solution $U=fE+gF$ we have $U^tU=(f^2+g^2)I$, so the Kepler equation gives $\ddot U=-UB/r^3$ with $r^2=f^2+g^2$. This proves one direction.
+
+Conversely take $E=U(0)/r(0)$ and $W=\dot U(0)-\dot r(0)E$. Differentiating $U^tU=r^2 I$ once shows that $E^tW$ is skew-symmetric. Differentiating twice, using the equation for $\ddot U$, shows that $\dot U^t\dot U$ is scalar, hence $W^tW=\sigma^2 I$ for some $\sigma\geq0$. For $\sigma>0$ put $F=W/\sigma$. For $\sigma=0$ take $F=EJ$ with $J$ a quarter turn. Start the Kepler motion at $(r(0),0)$ with velocity $(\dot r(0),\sigma)$. The resulting matrix has the prescribed initial data, and uniqueness finishes the proof.
+\end{proof}
+
+For instance, take $E$ and $F$ to be the inclusions into the first and last $2$ coordinates of $\mathbb R^4$. Choose a Kepler ellipse with a focus at the origin. Each body moves on an ellipse, and the triangle changes size. The plane of the triangle at one end of the major axis is orthogonal to its plane when the radius vector has turned through a right angle.
+
+More generally $E^tF=aJ$ for some $|a|\leq1$. For $|a|=1$ we have $F=aEJ$, giving an ordinary planar solution. For $|a|<1$ we have
+\[
+              F=aEJ+\sqrt{1-a^2}\,H ,
+\]
+where $H$ is an isometry with image orthogonal to that of $E$. Indeed, subtract the projection $EE^tF$ from $F$ and take scalar products. Thus for a nonradial Kepler motion the span has dimension $2$ or $4$, never $3$.
+
+\section{The mass triangle}
+
+We can now put all the answers about the center of mass in a single picture. Divide the masses by their sum and write the resulting triple as $(a,b,c)$. We put the point $aA+bB+cC$ in an equilateral triangle with vertices $A,B,C$. The vertices correspond to $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$, respectively. The sides are excluded since all masses are positive.
+
+\begin{thm}
+The mass triples for which the center of mass can be an inertial zero are given by the following sets in the mass triangle.
+\begin{itemize}
+\item In dimension $1$ we have $6$ open arcs, $2$ in each of the regions where one mass exceeds $1/2$. The $2$ arcs in each region cross just once.
+\item In dimensions $2$ and $3$ we add the center of the triangle.
+\item In every dimension $d\geq4$ we add the $3$ open medians of the triangle formed by the midpoints of the sides.
+\end{itemize}
+There are no points on the lines where one mass is exactly $1/2$.
+\end{thm}
+\begin{proof}
+For instance, take $a>1/2$. By Theorem 2.2 one of the $2$ arcs in this corner is parametrized by
+\[
+  \big(M(r),r(1-M(r)),(1-r)(1-M(r))\big),\qquad 0<r<1 ,
+\]
+and the other is its reflection interchanging the last $2$ coordinates. The ratio $b/(b+c)$ recovers $r$ on the first arc. This is a smooth change of coordinates together with $a$, so the crossing is transverse. All $6$ arcs are realized on a fixed line by Theorem 2.1.
+
+For noncollinear motions in dimensions $2$ and $3$ we get the center by Theorem 3.1. In higher dimensions we also have the masses $1,1,\mu$ with $0<\mu<2$, and their permutations, by Theorems 3.2 and 3.3. The corresponding point
+\[
+             \frac1{2+\mu}(1,1,\mu)
+\]
+runs from $(1/2,1/2,0)$ to $(1/4,1/4,1/2)$, with both ends excluded. This gives one open median, and we obtain the other $2$ by permutation.
+\end{proof}
+
+\def\massarc{
+(0.25000,0.14434)(0.24908,0.14593)(0.24816,0.14752)(0.24723,0.14911)(0.24630,0.15071)
+(0.24536,0.15231)(0.24441,0.15391)(0.24345,0.15551)(0.24247,0.15711)(0.24148,0.15871)
+(0.24048,0.16030)(0.23945,0.16189)(0.23841,0.16348)(0.23735,0.16506)(0.23626,0.16664)
+(0.23515,0.16820)(0.23402,0.16976)(0.23286,0.17131)(0.23166,0.17285)(0.23044,0.17438)
+(0.22918,0.17590)(0.22789,0.17741)(0.22655,0.17889)(0.22518,0.18037)(0.22377,0.18183)
+(0.22231,0.18327)(0.22080,0.18469)(0.21925,0.18609)(0.21764,0.18747)(0.21598,0.18883)
+(0.21427,0.19017)(0.21249,0.19148)(0.21066,0.19276)(0.20875,0.19402)(0.20679,0.19525)
+(0.20475,0.19645)(0.20264,0.19762)(0.20045,0.19876)(0.19819,0.19986)(0.19584,0.20093)
+(0.19341,0.20196)(0.19089,0.20296)(0.18828,0.20391)(0.18558,0.20483)(0.18278,0.20570)
+(0.17987,0.20653)(0.17686,0.20732)(0.17375,0.20805)(0.17052,0.20874)(0.16718,0.20938)
+(0.16371,0.20997)(0.16013,0.21051)(0.15641,0.21099)(0.15257,0.21142)(0.14859,0.21179)
+(0.14448,0.21211)(0.14022,0.21236)(0.13581,0.21255)(0.13126,0.21267)(0.12655,0.21274)
+(0.12168,0.21273)(0.11664,0.21266)(0.11144,0.21252)(0.10607,0.21231)(0.10052,0.21202)
+(0.09479,0.21166)(0.08888,0.21123)(0.08278,0.21072)(0.07648,0.21013)(0.06999,0.20946)
+(0.06329,0.20872)(0.05639,0.20789)(0.04928,0.20697)(0.04196,0.20597)(0.03441,0.20489)
+(0.02665,0.20372)(0.01865,0.20246)(0.01043,0.20111)(0.00197,0.19968)(-0.00673,0.19815)
+(-0.01567,0.19653)(-0.02485,0.19482)(-0.03429,0.19301)(-0.04398,0.19111)(-0.05392,0.18912)
+(-0.06412,0.18703)(-0.07459,0.18485)(-0.08532,0.18257)(-0.09632,0.18020)(-0.10759,0.17773)
+(-0.11914,0.17516)(-0.13096,0.17250)(-0.14305,0.16975)(-0.15543,0.16690)(-0.16809,0.16395)
+(-0.18103,0.16091)(-0.19425,0.15778)(-0.20776,0.15456)(-0.22155,0.15124)(-0.23563,0.14783)
+(-0.25000,0.14434)}
+\begin{center}
+\begin{tikzpicture}[x=11.6cm,y=11.6cm,font=\small]
+\coordinate (A) at (0,.57735027);
+\coordinate (B) at (-.5,-.28867513);
+\coordinate (C) at (.5,-.28867513);
+\fill[black!2] (A)--(B)--(C)--cycle;
+\fill[jade!6] (0,-.28867513)--(.25,.14433757)--(-.25,.14433757)--cycle;
+\draw[black!65] (A)--(B)--(C)--cycle;
+\node[above] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (C) {$C$};
+\foreach \angle in {0,120,240}{
+\begin{scope}[rotate=\angle]
+\draw[black!38,densely dashed] (-.25,.14433757)--(.25,.14433757);
+\draw[jade,line width=1.05pt] (0,-.28867513)--(0,.14433757);
+\draw[ocean,line width=1.12pt] plot coordinates {\massarc};
+\begin{scope}[xscale=-1]
+\draw[coral,line width=1.12pt] plot coordinates {\massarc};
+\end{scope}
+\fill[black] (0,.199334) circle (1.45pt);
+\end{scope}}
+\foreach \angle in {0,120,240}{
+\begin{scope}[rotate=\angle]
+\draw[draw=black!80,fill=white,line width=.9pt] (0,-.28867513) circle (3pt);
+\draw[draw=jade,fill=white,line width=.9pt] (0,.14433757) circle (2.75pt);
+\end{scope}}
+\fill[magenta] (0,0) circle (2.6pt);
+\node at (0,.345) {$a>1/2$};
+\node at (-.2988,-.1725) {$b>1/2$};
+\node at (.2988,-.1725) {$c>1/2$};
+\end{tikzpicture}
+\par\small\itshape A big triangle, accidentally produced by our software. We decided to keep it as such.
+\end{center}
+
+
+The $2$ colors in each corner correspond to the $2$ possible orders of the lighter pair. The green segments are the extra possibilities in dimension $4$, with the common point in magenta already present in dimension $2$. The empty circles are excluded. In particular a triple of distinct masses satisfying the triangle inequalities cannot have its center of mass at a zero throughout an interval, in any dimension.
+
+Could more dimensions help us find an inertial zero away from the center of mass? The following observation works for any number of bodies.
+
+\begin{prop}
+For $N\geq2$, suppose that at some instant the $2N-2$ vectors
+\[
+       x_i-x_N,\quad \dot x_i-\dot x_N,\qquad 1\leq i<N ,
+\]
+are linearly independent. Then any inertial zero is the center of mass.
+\end{prop}
+\begin{proof}
+An inertial zero $z$ is a weighted average
+\[
+        z=\sum_i a_i x_i,\qquad
+        a_i=\frac{m_i/|x_i-z|^3}{\sum_j m_j/|x_j-z|^3} .
+\]
+Twice differentiating and using $\sum_i a_i=1$ gives
+\[
+ 0=\sum_{i<N}\ddot a_i(x_i-x_N)
+      +2\sum_{i<N}\dot a_i(\dot x_i-\dot x_N)+\sum_i a_i\ddot x_i .
+\]
+The last sum belongs to the span of the position differences. Independence holds on an interval, so $\dot a_i=0$ there for all $i$. Thus $\sum_i a_i\ddot x_i=0$.
+
+Put $b_i=a_i/m_i$. By Newton's equations the last equality reads
+\[
+ 0=\sum_i c_i x_i,\qquad
+ c_i=\sum_{j\ne i}\frac{m_im_j(b_j-b_i)}{|x_i-x_j|^3}.
+\]
+We have $\sum_i c_i=0$. Since the position differences are independent, every $c_i$ is zero. At a maximum of $b_i$ all the summands in $c_i$ have the same sign, so all $b_i$ are equal. This gives the center of mass on the interval, hence everywhere since both paths are affine.
+\end{proof}
+
+For $3$ bodies this argument reduces the remaining problem to ordinary space.
+
+\begin{cor}
+If $3$ bodies in any dimension have an inertial zero different from their center of mass, their motion in the frame of the zero takes place in a fixed subspace of dimension at most $3$.
+\end{cor}
+\begin{proof}
+At any initial time the $4$ differences in Proposition 4.2 span a subspace of dimension at most $3$. By Newton's equations and uniqueness the position differences stay in this subspace. The same holds for $x_i-z$, since $z$ is a weighted average of the positions.
+\end{proof}
+
+Thus all the questions about the center of mass itself are settled, and we can study the possible displacement in $\mathbb R^3$. We first look at what happens when $2$ of the bodies come close to each other.
+
+\section{Collisions and escape}
+
+Can the distance between the zero and the center of mass change with time? Both points move at constant velocity. If their velocities differ, the distance grows without bound in either direction of time, unless a collision intervenes. We therefore begin with collisions.
+
+The motion of $2$ nearby bodies looks to first order like the motion of their center of mass. It is the next term which prevents the cancellation required at an inertial zero.
+
+\begin{thm}
+In any dimension, a Newtonian triple admitting an inertial zero cannot end its collision-free interval at an isolated binary collision. Here the colliding pair has a finite common limit and the third body has a different finite limit.
+\end{thm}
+\begin{proof}
+Put the inertial zero at the origin and use time reversal and translation to put the collision at $t=0$, with $t>0$. Write
+\[
+  M=m_1+m_2,\qquad X=(m_1x_1+m_2x_2)/M,\qquad
+  \rho=x_1-x_2,\quad r=|\rho|.
+\]
+Let $X\to P$, $x_3\to Q\ne P$. The accelerations of $X,x_3$ stay bounded, so both have linear expansions with $O(t^2)$ remainders. In particular $Q\ne0$, since otherwise the third field alone would diverge.
+
+Energy conservation gives $|\dot\rho|^2=2M/r+O(1)$ by separating off the kinetic energy of $X$. Since $\ddot\rho=-M\rho/r^3+O(r)$, the function $I=r^2$ satisfies
+\[
+              \ddot I=2M/\sqrt I+O(1),\qquad \dot I\to0 .
+\]
+Thus $\dot I>0$ near zero. Integrating after multiplication by $2\dot I$ gives $\dot I^2=8M\sqrt I+O(I)$, whence $r^3\sim 9Mt^2/2$.
+
+Assume first that $P\ne0$. Taylor expansion about $X$ gives
+\[
+ 0=Mh(X)+m_3h(x_3)+\frac{m_1m_2}{2M}D^2h(P)[\rho,\rho]+o(r^2).
+\]
+The constant and linear terms of the first $2$ summands must vanish, since $r^2$ has order $t^{4/3}$. Their remainder is $O(t^2)=o(r^2)$. Along a subsequence $\rho/r\to e$ this gives $D^2h(P)[e,e]=0$. But with $n=P/|P|$ and $a=n\cdot e$,
+\[
+           |P|^4D^2h(P)[e,e]=(15a^2-3)n-6ae .
+\]
+Its transverse component can vanish only for $a=0$ or $e=\pm n$, and in either case its radial component is nonzero.
+
+Assume now that $P=0$. We have $X=O(t)=o(r)$. Multiplying the balance by $r^2$ and taking the leading terms along the pair gives $m_1^3=m_2^3$. Write both masses as $m$. Put $n=\rho/r$. Expansion of the $2$ opposite terms gives
+\[
+  m h(X+\rho/2)+m h(X-\rho/2)=
+             \frac{16m}{r^3}\big(I_d-3nn^t+o(1)\big)X .
+\]
+The matrices are uniformly invertible. Thus $X=O(r^3)=O(t^2)$. As $\ddot X\to A=m_3h(Q)$ we get $X=At^2/2+o(t^2)$. Since $r^3\sim 9mt^2$, balance now gives
+\[
+                \left[I_d+\frac89(I_d-3nn^t)\right]A=o(1).
+\]
+The eigenvalues along and across $n$ are $-7/9$ and $17/9$, contradicting $A\ne0$.
+\end{proof}
+
+\medskip
+\noindent\emph{Escape at linear speed.} We turn to bodies whose mutual distances grow linearly in time. Put an inertial zero at the origin and write $x=(x_i)_i$. With $h(u)=u/|u|^3$ set
+\[
+  \mathcal F_i(x)=\sum_{j\ne i}m_j h(x_i-x_j),\qquad G(x)=\sum_i m_i h(x_i).
+\]
+Thus $\ddot x=-\mathcal F(x)$ and $G(x)=0$. We use a feature of the classical Chazy expansion, studied for instance by Duignan, Moeckel, Montgomery and Yu \cite{chazy}. We include the argument since only the highest powers of the logarithm are needed.
+
+\begin{lem}
+Suppose $x_i(t)/t\to v_i$ as $t\to+\infty$, with the $v_i$ pairwise distinct. Then each $v_i$ is nonzero. Put $b=\mathcal F(v)$. We have
+\[
+                         G(v+s b)=0
+\]
+for all sufficiently small real $s$.
+\end{lem}
+\begin{proof}
+At most one $v_i$ can vanish, and in that case one term of $G(x/t)=0$ would diverge while the others stay bounded. Since $\ddot x=O(t^{-2})$, integration gives $\dot x=v+O(1/t)$ and $x=tv+O(\log t)$. Thus $\ddot x=-b/t^2+O(t^{-3}\log t)$ and
+\[
+                      x=t v+b\log t+c+O(t^{-1}\log t).
+\]
+For every $n\ge1$ we obtain successively
+\[
+ \frac{x}{t}=v+\frac{b\log t+c}{t}
+   +\sum_{j=2}^n\frac{P_j(\log t)}{t^j}
+   +O\left(\frac{(\log t)^n}{t^{n+1}}\right),\qquad \deg P_j\le j-1.
+\]
+Indeed, insert the expansion of order $n$ into $\ddot x=-t^{-2}\mathcal F(x/t)$. Taylor expansion gives terms of order $t^{-j-2}$ with polynomial coefficients of degree at most $j$ in $\log t$, for $0\le j\le n$, and a remainder $O(t^{-n-3}(\log t)^{n+1})$. For $j\ge1$ integration twice from infinity gives terms of order $t^{-j}$ in $x$ with the same degree bound. The leading term and integration constants are already fixed. This proves the next expansion.
+
+In $G(x/t)$ the coefficient of $t^{-n}(\log t)^n$ can therefore come only from using $b$ exactly $n$ times. It equals the coefficient of $s^n$ in $G(v+s b)$. All these coefficients vanish by uniqueness of the asymptotic expansion. Analyticity finishes the proof.
+\end{proof}
+
+For $3$ bodies this identity forces the normalized squared lengths to agree. Define
+\[
+                 Q_i(s)=\frac{|v_i+s b_i|^2}{|v_i|^2}.
+\]
+Group identical polynomials in the identity. Each group contributes a vector of the form $(V+sB)Q^{-3/2}$. Distinct nonconstant $Q$ have disjoint roots, since $Q(0)=1$ and the roots are either a conjugate pair or a double real root. At a simple root, continuation around it changes the sign of that group alone. At a double root, the denominator has a zero of order $3$ on either branch. In either case $V+sB$ must vanish identically. The same then holds for any constant group. A singleton group is impossible since $v_i\ne0$. Thus for $3$ bodies there is only one group, and in particular
+\[
+                 Q_1=Q_2=Q_3,\qquad \sum_i m_i |v_i|^{-3} b_i=0.
+\]
+
+Suppose now that $3$ bodies have noncollinear limiting velocities in the frame of the inertial zero. The relation $G(v)=0$ puts the origin inside the velocity triangle.
+
+\begin{prop}
+If an inertial zero exists, then the limiting velocities form an equilateral triangle centered at the origin of these coordinates, and the masses are equal.
+\end{prop}
+\begin{proof}
+Put $w_i=|v_i|^{-3}$. Expanding $\sum_i m_iw_i b_i=0$ by pairs gives
+\[
+  \sum_i m_i (Lw)_i v_i=0,\qquad
+  (Lw)_i=\sum_{j\ne i}m_j\frac{w_i-w_j}{|v_i-v_j|^3}.
+\]
+Also $\sum_i m_i(Lw)_i=0$ by cancellation. Affine independence forces $Lw=0$. At a maximum of $w$ each difference $w_i-w_j$ is at least zero, so all $w_i$ are equal. Hence the speeds are equal and $G(v)=0$ gives $\sum_i m_iv_i=0$.
+
+The $b_i$ lie in the same plane. With $J$ a quarter turn in this plane, the equality of the linear coefficients of the $Q_i$ gives
+\[
+                     b_i=\alpha v_i+\beta_i Jv_i
+\]
+with $\alpha$ independent of $i$. Since $\sum_i m_i b_i=0$, we have $\sum_i m_i\beta_i v_i=0$. The linear relation between the $v_i$ is unique up to scale, so the $\beta_i$ are equal. Also $\sum_i m_i v_i\wedge b_i=0$ by pairwise cancellation. Thus $\beta_i=0$.
+
+As in the proof of Theorem 3.1, compare $b_i=\alpha v_i$ with the formula for $\mathcal F_i(v)$ in the basis of the $2$ sides at $v_i$. This gives equal sides, and then equal masses.
+\end{proof}
+
+The remaining difficulty is a possible constant displacement. Choose length and time units so that $|v_i|=1$ and the common gravitational parameter is $\sqrt3$. Then $b=v$. The center of mass is affine with zero limiting velocity, hence constant. By the expansion in the proof of Lemma 5.2 it is the mean of the constant terms $c_i$ in
+\[
+                 x_i=(t+\log t)v_i+c_i+O(t^{-1}\log t).
+\]
+To study these terms, take the increasing positive solution $R$ of $\dot R^2=1+2/R$ for large $t$. Then $\ddot R=-1/R^2$ and integration of $dt/dR$ gives
+\[
+ R=t+\log t+C_R+O(t^{-1}\log t)
+\]
+with $C_R$ arbitrary by time translation. Introduce the variables
+\[
+  y=x/R,\qquad \tau=\dot R-1,\qquad R^{-1}=\tau+\tau^2/2,\qquad
+  \dot\tau=-R^{-2}.
+\]
+The mixed derivatives cancel in $\ddot x=-y/R^2+y''/R^3$, with primes now denoting $\tau$ derivatives. Thus
+\[
+ (\tau+\tau^2/2)y''=y-\mathcal F(y),\qquad H(y):=\sum_i h(y_i)=0.
+\]
+We have $y=v+\tau d+o(\tau)$, where $d_i=c_i-C_Rv_i$. Since $\mathcal F(v)=v$, the equation gives a finite limit for $y''$ at $0$. Thus $y$ extends to a $C^2$ function. Dividing a $C^k$ function vanishing at $0$ by $\tau$ gives a $C^{k-1}$ function, so iteration gives smoothness up to $0$.
+
+We can now rule out a displacement of the center of mass when the limiting velocities form a triangle.
+
+\begin{thm}
+Let a collision-free solution of the Newtonian $3$-body problem in $\mathbb R^3$ satisfy $x_i(t)/t\to v_i$ as $t\to+\infty$ with $v_1,v_2,v_3$ noncollinear. If it admits an inertial zero on any open subinterval, the zero is the center of mass, all masses are equal and the triangle stays equilateral.
+\end{thm}
+\begin{proof}
+By Section 1 the zero persists for all large times. Put it at the origin, which translates all velocities by the same vector. Use the normalization just described and rotate so the $v_i$ are the cube roots of unity in the horizontal plane. Write
+\[
+ y=v+\tau d+\tau^2 e+\tau^3 f+O(\tau^4),\qquad
+          d_i=C+A v_i,\qquad C=\tfrac13\sum_i d_i.
+\]
+Here $C$ is the constant center of mass. The real $3$ by $2$ matrix $A$ exists by affine interpolation on the triangle, using the planar coordinates of $v_i$. Choose $C_R$ so that the upper $2$ by $2$ block has trace zero.
+
+Write subscripts for coefficients of $\tau^j$ in $H(y)$ and $\mathcal F(y)$. The differential equation gives $2e=d-\mathcal F_1$ and $6f=-\mathcal F_2$. We give the details for reproducing the field calculation. For each vector series $u$ needed, put $Q=u\cdot u$ and $W=Q^{-3/2}$. From $2QW'+3Q'W=0$ we obtain
+\[
+ W_0=Q_0^{-3/2},\qquad W_n=-\frac{\sum_{j=1}^n(2n+j)Q_j W_{n-j}}{2nQ_0},
+ \qquad h(u)_n=\sum_{j=0}^n u_j W_{n-j}.
+\]
+Apply this to $y_i$ and $y_i-y_j$. From $H_1=0$ and the normal part of $H_2$ we obtain, with $p,q,w,a,b$ real,
+\[
+ C=(p,q,0),\qquad
+ A=\begin{pmatrix}-p/3&q/3-w\\ q/3+w&p/3\\ a&b\end{pmatrix},
+ \qquad H_2^z=-3(ap+bq),
+\]
+where the last equality uses $2e=d-\mathcal F_1$. Suppose $c=p+iq\ne0$. Thus $(a,b)=l(-q,p)$ for some real $l$. Put $D=40+9l^2$ and use a complex number for the horizontal part of a vector. The same recurrence up to degree $3$ gives
+\[
+\begin{aligned}
+ 8H_2^{xy} &= D\bar c^2+(3+24iw)c,\\
+ -8H_3^z &= l\big[(32+9l^2)Im(c^3)-48w|c|^2\big],\\
+ -96H_3^{xy}&=\big[(128+72l^2)|c|^2+288w^2-9-216iw\big]c\\
+ &\hspace{9mm} -\big[453+27l^2+i(1536+108l^2)w\big]\bar c^2 .
+\end{aligned}
+\]
+The script \texttt{scattering\_zero.py} verifies these expansions in exact arithmetic. All $3$ expressions vanish. Multiply the first by $\bar c$ to obtain $Im(c^3)=24w|c|^2/D$. The second then gives $lw=0$. Divide the last by $c$ and substitute $\bar c^2/c=-(3+24iw)/D$. If $l=0$ the imaginary part gives $171w=0$, so $w=0$ in every case. The real part now gives
+\[
+                  (128+72l^2)|c|^2+999/D=0,
+\]
+which is impossible. Hence $C=0$. The result follows from Theorem 3.1.
+\end{proof}
+
+\medskip
+\noindent\emph{The general case.} The zero and the center of mass are both weighted averages of the positions with positive weights. Hence their distance is at most the diameter of the system. If their velocities differ, the system must therefore grow at least linearly whenever the bodies avoid collisions for all large times.
+
+\begin{thm}
+If $3$ positive masses in $\mathbb R^3$ have an inertial zero, then this zero is at rest with respect to the center of mass.
+\end{thm}
+
+We will use $2$ classical results. By a theorem of Painlev\'e, a maximal solution of the $3$-body problem which is not defined for all $t>0$ ends in a binary or triple collision, with all the positions having a limit, see \cite{siegel}. If the solution is defined for all large $t$, then by Chazy \cite{chazyfinal} it is of one of the following types. See also \cite{marchal}.
+
+\begin{itemize}
+\item Hyperbolic. We have $x_i/t\to v_i$, with $v_1,v_2,v_3$ different.
+
+\item Hyperbolic-parabolic or hyperbolic-elliptic. We have $x_i/t\to v_i$, and exactly $2$ of the $v_i$ are equal. The distance between the corresponding $2$ bodies is of order $t^{2/3}$ in the first case, and is bounded in the second case.
+
+\item Parabolic or parabolic-elliptic. The diameter is of order $t^{2/3}$. In the first case all the distances are of this order. In the second case one of them is bounded.
+
+\item Bounded or oscillatory. The diameter does not tend to infinity.
+\end{itemize}
+
+\begin{proof}
+Put the zero at the origin, and let $A+Bt$ be the center of mass. Assume $B\neq0$, and consider the maximal interval of the motion. A finite end is a collision, which is not binary by Theorem 5.1. At a triple collision all the bodies have the same limit, and then the origin and the center of mass have this limit too. So we have $A+Bt=0$ there, and this happens for at most one value of $t$. By time reversal we can thus assume that the motion is defined for all large $t>0$. The diameter is at least $|A+Bt|$, so only the first $2$ types are possible.
+
+\medskip
+\emph{Hyperbolic.} If the velocities are noncollinear, Proposition 5.3 gives $\sum_i m_i v_i=0$, contradicting $B\ne0$. Thus $v_i=p_ie$ with a unit vector $e$. By Lemma 5.2 the $p_i$ are nonzero, $b_i=\beta_ie$, and the equality of the $Q_i$ gives $\beta_i=\alpha p_i$ with $\alpha$ independent of $i$. The outer bodies are attracted by the $2$ other ones, so $\alpha\ne0$. Hence $\alpha\sum_im_iv_i=\sum_im_ib_i=0$. But $\sum_im_iv_i=(m_1+m_2+m_3)B$, contradiction.
+
+\medskip
+\emph{Escape of a pair and a third body.} In both remaining cases let $1,2$ form the pair, with $M,X,\rho$ as in the proof of Theorem 5.1. We have $X/t\to V$, $x_3/t\to v_3$ and $D=v_3-V\ne0$. The accelerations of $X,x_3$ are $O(t^{-2})$, so $X=tV+O(\log t)$ and $x_3=tv_3+O(\log t)$. Expanding about $X$ cancels the terms linear in $\rho$ and gives
+\[
+ (\ddot X,\ddot x_3)=t^{-2}\big(m_3h(D),-Mh(D)\big)
+          +O(t^{-3}\log t+t^{-4}|\rho|^2).
+\]
+The remainder multiplied by $t$ is integrable even for $|\rho|=O(t^{2/3})$. Integrating twice gives
+\[
+ X=tV-m_3h(D)\log t+O(1),\qquad x_3=tv_3+Mh(D)\log t+O(1).
+\]
+
+\medskip
+\emph{Hyperbolic-elliptic.} Here $\rho$ is bounded. If $v_3=0$ then $|x_3|$ is of order $\log t$. So the field of the body $3$ at the origin is larger than the field of the pair, which is $O(t^{-2})$, and this is impossible. The case $V=0$ is similar. If both limits are nonzero the balance reads $Mh(X)+m_3h(x_3)=O(t^{-4})$. The terms of order $t^{-2}$ show that $V=-pe$ and $v_3=qe$, with $e$ a unit vector, $p,q>0$ and $M/p^2=m_3/q^2$. The terms of order $t^{-3}\log t$ give
+\[
+ Mm_3\big(Dh(v_3)-Dh(V)\big)h(v_3-V)=0,
+\]
+that is $q^{-3}=p^{-3}$. So $p=q$ and $M=m_3$. This gives $MV+m_3v_3=0$, contradicting $B\ne0$.
+
+\medskip
+\emph{Hyperbolic-parabolic.} With the same notations $|\rho|$ is now of order $t^{2/3}$. The case $v_3=0$ is excluded as before. If $V$ and $v_3$ are nonzero then by Taylor expansion about $X$ we have
+\[
+ Mh(X)+m_3h(x_3)+\frac{m_1m_2}{2M}D^2h(X)[\rho,\rho]=O(t^{-3}).
+\]
+The sum of the first $2$ terms is $t^{-2}z+O(t^{-3}\log t)$ with a constant vector $z$, and the third one is of order $t^{-8/3}$. So $z=0$, and $D^2h(V)[n,n]=0$ for any limit $n$ of $\rho/|\rho|$. This is impossible, as we saw in the proof of Theorem 5.1. Finally if $V=0$ then $|X|$ is of order $\log t$, which is small with respect to $|\rho|$. The same argument for the pair gives $m_1=m_2$, and then the balance gives $|X|=O(|\rho|^3t^{-2})=O(1)$, contradiction.
+\end{proof}
+
+Theorem B follows. Indeed Corollary 4.3 reduces the case of a zero different from the center of mass to $\mathbb R^3$. For a zero at the center of mass the classification in dimensions $1,2,3$ follows from Theorems 2.1 and 3.1.
+
+\section{Away from the center of mass}
+
+From now on we assume that the zero is different from the center of mass. By Corollary 4.3 we can work in $\mathbb R^3$. We put the zero at the origin, so that the center of mass is a constant vector $C\ne0$.
+
+\begin{prop}
+The motion is defined for all $t\in\mathbb R$, without collisions.
+\end{prop}
+\begin{proof}
+By Theorem 5.1 a finite end of the maximal interval would be a triple collision. As in the previous proof, the origin and the center of mass would have the same limit, so $C=0$.
+\end{proof}
+
+The angular momentum $L=\sum_im_ix_i\times\dot x_i$ is the same with respect to the zero and to the center of mass, since both of them are at rest. We first determine the plane of the motion.
+
+\begin{thm}
+If the zero is not the center of mass, then the motion takes place in a fixed plane, and the angular momentum is nonzero.
+\end{thm}
+
+For the proof we look at the positions of the bodies along the line which contains the $2$ points, and across this line. We write $x_i=s_iu+q_i$, with $u=C/|C|$ and $q_i\perp u$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[brown] (-3.6,0)--(3.9,0) node[right] {\small $u$};
+\draw[blue,dashed] (2.6,1.25)--(-2.3,1.0)--(0.75,-1.75)--cycle;
+\draw[brown,densely dotted] (2.6,1.25)--(2.6,0) (-2.3,1.0)--(-2.3,0) (0.75,-1.75)--(0.75,0);
+\fill[blue] (2.6,1.25) circle (3.2pt) node[right] {\small $x_1$};
+\fill[blue] (-2.3,1.0) circle (3.8pt) node[left] {\small $x_2$};
+\fill[blue] (0.75,-1.75) circle (3.6pt) node[right] {\small $x_3$};
+\node[brown,right] at (2.6,.6) {\small $q_1$};
+\node[brown,left] at (-2.3,.5) {\small $q_2$};
+\node[brown,right] at (0.75,-.85) {\small $q_3$};
+\draw[magenta,thick] (-0.55,0) circle (3.2pt) node[below left] {\small zero};
+\fill[brown] (0.3,0) circle (2.4pt) node[above] {\small $C$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+On $\mathbb R^3$ we use the scalar product $\langle f,g\rangle=\sum_im_if_ig_i$. Let $1=(1,1,1)$, $m=\langle1,1\rangle$ and $w_i=|x_i|^{-3}$. The center of mass is $C$ and the field at the origin is zero, so
+\[
+ \langle1,s\rangle=m|C|,\qquad\langle w,s\rangle=0,\qquad\langle1,q\rangle=\langle w,q\rangle=0 .
+\]
+The first $2$ equalities show that $w$ is never a multiple of $1$. So $w=\bar w1-\mu n$ with $\bar w,\mu>0$ and with $n(t)$ a unit vector orthogonal to $1$. Let $e(t)$ be a unit vector orthogonal to $1$ and $n$. All these functions are analytic, and for a suitable orientation $\dot e=\dot\psi n$, $\dot n=-\dot\psi e$. Since $q$ is orthogonal to $1$ and $w$, and $\langle1,s\rangle=m|C|$, we have
+\[
+ q_i=e_iQ,\qquad s=|C|1+ae+bn,
+\]
+with $Q(t)\perp u$ and with real functions $a(t),b(t)$. Now $\langle w,s\rangle=0$ gives $b=m|C|\bar w/\mu$, so $b(t)>0$ for all $t$. We will compute the second derivative of $b$.
+
+\medskip
+Let $(Kf)_i=\sum_{j\ne i}m_j(f_i-f_j)|x_i-x_j|^{-3}$. This is a symmetric operator with $K1=0$, and it is positive definite on the orthogonal of $1$. Put $K_{ee}=\langle e,Ke\rangle$, and similarly for $K_{en}$ and $K_{nn}$. Newton's equations are $\ddot q=-Kq$ and $\ddot s=-Ks$. The components of the first one along $e$ and $n$, and the component of the second one along $n$, are
+\begin{align*}
+ \ddot Q-\dot\psi^2Q&=-K_{ee}Q,\\
+ 2\dot\psi\dot Q+\ddot\psi Q&=-K_{en}Q,\\
+ \ddot b-b\dot\psi^2+2\dot a\dot\psi+a\ddot\psi&=-aK_{en}-bK_{nn}.
+\end{align*}
+By the first equation $Q\times\dot Q$ is constant. If this constant is nonzero then $Q,\dot Q$ are linearly independent at all times. So the second equation gives $\dot\psi=0$ and $K_{en}=0$, and the third one becomes $\ddot b=-K_{nn}b<0$. This is impossible, since a positive function on $\mathbb R$ cannot be strictly concave.
+
+\medskip
+So $Q\times\dot Q=0$. If $Q$ vanishes identically the bodies stay collinear, and $C=0$ by Theorem 1.3. Otherwise $Q=\eta v$ with a fixed unit vector $v$ and an analytic function $\eta$ with isolated zeros. The motion is planar, and the component of its angular momentum along $u\times v$ is
+\[
+ L=a\dot\eta-\eta\dot a+2b\eta\dot\psi .
+\]
+We multiply the third equation by $\eta$ and replace $\eta K_{en}$ by $-2\dot\psi\dot\eta-\ddot\psi\eta$. This gives
+\[
+ \eta\ddot b=-\eta b(K_{nn}+3\dot\psi^2)+2L\dot\psi .
+\]
+If $L=0$ then $\ddot b<0$ outside the zeros of $\eta$. So $b$ is concave, positive and not constant on $\mathbb R$, which is again impossible.
+\end{proof}
+
+The script \texttt{concavity.py} checks the last formula on random planar motions. When $L\neq0$ the last term can have any sign, and this argument stops. Indeed, consider $3$ equal masses in circular equilateral motion. Any point close to the center stays inside the triangle at all times. So one has to use the precise form of the weights $w_i$.
+
+We can nevertheless say what happens at any instant when the bodies line up. Since the origin and $C$ belong to the segment joining the outer bodies, the line is always the same at such instants.
+
+\begin{prop}
+Suppose that the inertial zero is at $0$ and that $C\ne0$. At any collinear instant all $3$ velocities are perpendicular to the line of the bodies. If there are $2$ such instants $t_1<t_2$, then $2(t_2-t_1)$ is a period of the motion.
+\end{prop}
+\begin{proof}
+At a collinear instant write $x_i=s_i u$, with $u=C/|C|$. The vectors $1,w$ with $w_i=|s_i|^{-3}$ are independent, as above. Since $Dh(x_i)=w_i(I-3uu^t)$, the momentum and the first derivative of the balance give
+\[
+                   \sum_i m_i\dot x_i=\sum_i m_iw_i\dot x_i=0.
+\]
+Thus $\dot x_i=e_iV$, where $e$ spans the orthogonal of $1,w$ for the mass scalar product. Put $V_\perp=V-(V\cdot u)u$. All accelerations are along $u$. Taking the transverse component of the second derivative of the balance gives
+\[
+            (V\cdot u)V_\perp\sum_i m_i w_i e_i^2/s_i=0 .
+\]
+To evaluate the sum put $d_i=m_iw_i s_i$ and $z_i=e_i/s_i$. We have $\sum_i d_i=\sum_i d_i z_i=0$. Relabel so that $d_2,d_3$ have the same sign. Eliminating $z_1$ gives
+\[
+ \sum_i d_i z_i^2=\frac{d_2d_3}{d_2+d_3}(z_2-z_3)^2\ne0 .
+\]
+Indeed equality would make $e$ proportional to $s$, whereas $\langle1,e\rangle=0$ and $\langle1,s\rangle\ne0$. Now $V_\perp\ne0$ by Theorem 6.2, so $V\cdot u=0$.
+
+Let $R$ be reflection in the line $\mathbb R C$ in the plane of the motion. At a collinear instant $t_0$ it fixes the positions and reverses the velocities. By uniqueness $x_i(2t_0-t)=Rx_i(t)$. Applying this at $t_1$ and $t_2$ proves the assertion.
+\end{proof}
+
+\medskip
+\noindent\emph{Can the bodies escape?} By Theorem 6.2 the motion is planar. We keep $C\ne0$ and let $t\to\infty$. We start with the cases where the distances are of different orders.
+
+\begin{prop}
+There are no times $t_k$ such that the distance between $2$ bodies stays bounded and their distances to the third one tend to infinity. Also, the motion is not hyperbolic-parabolic.
+\end{prop}
+\begin{proof}
+Assume that such times exist, with the bodies $1,2$ close to each other, and put $Y=x_3-X$. We have
+\[
+ X=C-\frac{m_3}{M+m_3}Y,\qquad x_3=C+\frac{M}{M+m_3}Y,\qquad Mh(X)+m_3h(x_3)=O(|Y|^{-4}) .
+\]
+The terms of order $|Y|^{-2}$ give $M^3=m_3^3$, so $M=m_3$. By symmetry the balance is then
+\[
+ h(C+Y/2)+h(C-Y/2)=2Dh(Y/2)C+O(|Y|^{-4})=O(|Y|^{-4}).
+\]
+But $|Dh(Y/2)C|\geq8|C||Y|^{-3}$, so $C=0$, contradiction. In the hyperbolic-parabolic case the limits satisfy $V\ne v_3$ and $MV+m_3v_3=0$, so both are nonzero, and the argument in the proof of Theorem 5.5 applies.
+\end{proof}
+
+If the energy is negative, the smallest distance between the bodies is bounded. So the previous result excludes all the unbounded motions of negative energy, including the oscillatory ones, and also the hyperbolic-elliptic motions of any energy. For energy $E\geq0$ put
+\[
+ I=\sum_i m_i|x_i-C|^2,\qquad U(x)=\sum_{i<j}\frac{m_im_j}{|x_i-x_j|}.
+\]
+Then $\ddot I=4E+2U(x)>0$ by Newton's equations. Thus an unbounded motion cannot return infinitely often to bounded size. We turn to the parabolic case.
+
+\begin{prop}
+The motion is not parabolic.
+\end{prop}
+\begin{proof}
+Assume that it is. First we explain why division by $t^{2/3}$ gives a limiting shape. Put $\tau=\log t$ and $y_i=(x_i-C)t^{-2/3}$. The $y_i$ stay bounded and separated. With primes denoting derivatives in $\tau$ we have
+\[
+ y''+\tfrac13 y'=\tfrac29 y-\mathcal F(y),\qquad
+ \left(\tfrac12\|y'\|^2-U(y)-\tfrac19\|y\|^2\right)'=-\tfrac13\|y'\|^2
+\]
+for the mass norm. The first equation shows that $y'$ stays bounded. The expression in parentheses decreases to a finite limit, so on every limiting trajectory it is constant. Indeed one can translate $\tau$ by any sequence tending to infinity and pass to a subsequence by compactness. Thus each limit has $y'=0$ and $\mathcal F(y)=2y/9$.
+
+Each limiting configuration has center of mass $0$ and field zero at $0$, by passing to the limit in $G(y+t^{-2/3}C)=0$. No $y_i$ can tend to $0$ along this sequence since its field would dominate. By Sections 2 and 3, up to scale, rotation and labeling, either the configuration is equilateral with equal masses, or it is $(-1,p,q)$ as in Theorem 2.1. For fixed masses only finitely many shapes occur by Theorem 2.2. The equation $\mathcal F(y)=2y/9$ fixes the scale. The set of limit points modulo rotations is connected. Indeed it is the intersection of the closures of the successive tails of the curve, which are nested, compact and connected. Thus there is just one limiting shape, which we denote by $\beta$ after rescaling.
+
+We use complex numbers for the plane of the motion. In both cases we have
+\[
+ x_i=C+P\beta_i+S\gamma_i,\qquad |P|\sim\kappa\,t^{2/3},\qquad S=o(|P|),
+\]
+with $P,S$ complex functions of $t$. In the first case $\beta_i=\omega^i$ and $\gamma_i=\omega^{-i}$ with $\omega=e^{2\pi i/3}$, and in the second case $\gamma$ is a real vector orthogonal to $1$ and $\beta$, for the mass scalar product of Theorem 6.2. For complex $y,\delta$ with $|\delta|\leq|y|/2$ we have
+\[
+ h(y+\delta)=h(y)-\frac{1}{2|y|^3}\left(\delta+3\,\frac{y^2}{|y|^2}\,\bar\delta\right)+O\left(\frac{|\delta|^2}{|y|^4}\right).
+\]
+Put $\varepsilon=P^2/|P|^2$. We first use the balance, and then Newton's equations.
+
+\medskip
+\emph{Equilateral case.} The sum of the fields of the $3$ bodies gives
+\[
+ C+3\varepsilon\bar S=O\left(\frac{1+|S|^2}{|P|}\right).
+\]
+Since $S=o(|P|)$, we get that $S$ is bounded and $|S|\to|C|/3$. On the other hand the linear part of Newton's equations is $\ddot P=-\Omega P$ and $\ddot S=\frac12\Omega S$, with $\Omega\sim\frac29t^{-2}$, and the remainder in the second equation is $O(t^{-8/3})$. So for large $t$ the function $r=|S|$ satisfies
+\[
+ \ddot r\geq\frac{{\rm Re}(\bar S\ddot S)}{r}\geq\frac{r}{10t^2}\geq\frac{|C|}{40t^2}.
+\]
+Thus $\dot r$ is increasing, and its limit is $0$ since $r$ is bounded. So $\dot r\leq-|C|/(40t)$, and $r$ tends to $-\infty$, contradiction.
+
+\medskip
+\emph{Collinear case.} Let $w_i=|\beta_i|^{-3}$ and $Z=\langle w,1\rangle C+\langle w,\gamma\rangle S$. The balance now gives
+\[
+ Z+3\varepsilon\bar Z=O\left(\frac{1+|S|^2}{|P|}\right).
+\]
+The left side has absolute value at least $2|Z|$. Also $\langle w,\gamma\rangle\neq0$, since $w$ is orthogonal to $\beta$ and is not a multiple of $1$. So $S$ is bounded, and it converges to $S_\infty=-\langle w,1\rangle C/\langle w,\gamma\rangle\neq0$. Take the operator $K$ from the proof of Theorem 6.2 for the configuration $\beta$. We normalize $\beta$ and the units such that $K\beta=\beta$, and we have $K\gamma=\lambda\gamma$ with $\lambda>0$. Newton's equations give
+\[
+ \ddot S=\frac{\lambda\Omega}2\,(S+3\varepsilon\bar S)+O(t^{-8/3}),\qquad\Omega\sim\frac29t^{-2}.
+\]
+So $\ddot S=O(t^{-2})$, and then $\dot S=O(t^{-1})$ since $S$ is bounded. The conservation of the angular momentum shows that the derivative of the argument of $P$ is $O(t^{-4/3})$. So $\varepsilon$ converges, and $t^2\ddot S$ has a limit, which is nonzero since $|S_\infty+3\varepsilon\bar S_\infty|\geq2|S_\infty|$. Integrating twice, we see that $|S|$ is of order $\log t$, contradiction.
+\end{proof}
+
+We are left with the hyperbolic motions. By Theorem 5.4 the limiting velocities are collinear. In this case the first $2$ orders of the expansion at infinity allow a displacement, and we have to go to the third order.
+
+\begin{thm}
+The motion is not hyperbolic.
+\end{thm}
+\begin{proof}
+Assume that it is, with $v_i=\beta_ie$. The center of mass is at rest, so $\sum_im_i\beta_i=0$, and $G(v)=0$ gives $\sum_im_i\beta_i|\beta_i|^{-3}=0$. By the equality of the $Q_i$ following Lemma 5.2 we also have $b_i=\alpha v_i$. So this is the shape in Theorem 2.1, and up to labeling and to a change of units $\beta=(-1,p,q)$ and $K\beta=\beta$. We define $\gamma,\lambda$ as before, with $\gamma$ normalized as
+\[
+ \gamma=\left(\frac{\beta_2-\beta_3}{m_1},\frac{\beta_3-\beta_1}{m_2},\frac{\beta_1-\beta_2}{m_3}\right).
+\]
+We use the change of variables preceding Theorem 5.4. The same argument gives smoothness at $\tau=0$. We have
+\[
+ y=\beta+\tau d+\tau^2f+\tau^3g+O(\tau^4),\qquad2f=d-\mathcal F_1,\qquad6g=-\mathcal F_2 .
+\]
+Denote by $d',f',g'$ the components along the line, and by $d'',f'',g''$ those across the line. The balance at the first order is $\langle w,d'\rangle=\langle w,d''\rangle=0$ with $w_i=|\beta_i|^{-3}$. By choosing the constant $C_R$ we can remove the component of $d'$ along $\beta$. So with the vector $k=\gamma-\langle w,\gamma\rangle\langle w,1\rangle^{-1}1$ we have
+\[
+ d'=ak,\qquad d''=bk+c\beta,
+\]
+with $a,b,c$ real numbers. The center of mass is $C=-\langle w,\gamma\rangle\langle w,1\rangle^{-1}(a,b)$, so we must show that $a=b=0$. The linear part of $\mathcal F$ is $-2K$ along the line and $K$ across the line, and we get
+\[
+ f'=\frac a2(k+2\lambda\gamma),\qquad f''=\frac b2(k-\lambda\gamma).
+\]
+
+\emph{Second order.} Put $T(r,s)=\sum_im_i\beta_i|\beta_i|^{-5}r_is_i$. We have $T(\beta,\beta)=T(\beta,k)=0$. Also $A=T(k,k)>0$. Indeed put $h_i=m_iw_i\beta_i$ and $z_i=k_i/\beta_i$. As in Proposition 6.3 we have $\sum_i h_i=\sum_i h_i z_i=0$, so
+\[
+ A=\sum_i h_i z_i^2=\frac{h_2h_3}{h_2+h_3}(z_2-z_3)^2>0,
+\]
+since $h_2,h_3>0$ and $k$ is not proportional to $\beta$. Now $c$ disappears and the balance is
+\[
+ 4\kappa a-6a^2+3b^2=0,\qquad b(\kappa+6a)=0,\qquad\kappa=\frac{\lambda\langle w,\gamma\rangle}{T(k,k)} .
+\]
+Here $\kappa\ne0$ as in the proof of Proposition 6.5. The solutions other than $a=b=0$ are $a=\frac23\kappa$, $b=0$ and $a=-\frac16\kappa$, $b^2=\frac5{18}\kappa^2$.
+
+\medskip
+\emph{Third order.} Put $U(r,s,u)=\sum_im_i|\beta_i|^{-5}r_is_iu_i$. The balance along the line and across the line is
+\begin{align*}
+ -2\langle w,g'\rangle+6T(d',f')-3T(d'',f'')-4U(d',d',d')+6U(d',d'',d'')&=0,\\
+ \langle w,g''\rangle-3T(d',f'')-3T(d'',f')+6U(d',d',d'')-\tfrac32U(d'',d'',d'')&=0.
+\end{align*}
+Write $\Phi,\Psi$ for the left sides in this order. Put $B=\lambda\langle w,\gamma\rangle=\kappa A$, $D=T(k,\gamma)$, $E=U(k,k,k)$ and
+\[
+ H=\sum_{i<j}m_im_j(w_i-w_j)\frac{(\gamma_i-\gamma_j)^2}{(\beta_j-\beta_i)^4}.
+\]
+In $\mathcal F_2$ we sum the contributions of the pairs, using $\beta_i-\beta_j<0$ for $i<j$. This gives
+\[
+\begin{aligned}
+ \langle w,\mathcal F_2'\rangle&=-a(1+2\lambda)B+(-3a^2+3b^2/2)H-3bcB,\\
+ \langle w,\mathcal F_2''\rangle&=b(1-\lambda)B/2+3abH-3acB .
+\end{aligned}
+\]
+Substitute $6g=-\mathcal F_2$ and use $U(\beta,r,s)=T(r,s)$ and $T(\beta,\gamma)=\langle w,\gamma\rangle$. For $a=2\kappa/3$, $b=0$, the first equation alone gives
+\[
+ X:=27\Phi/\kappa^2=(30-12\lambda)A-12H+72\lambda D-32\kappa E=0 .
+\]
+For $a=-\kappa/6$, $b^2=5\kappa^2/18$, we eliminate $c$ by taking the combination
+\[
+ Y:=864\left(\frac{\Phi}{\kappa^2}-\frac{5\Psi}{8b\kappa}\right)
+   =(51\lambda-465)A+51H+369\lambda D-89\kappa E=0 .
+\]
+
+\emph{The sign calculation.} Both $X/A$ and $Y/A$ are positive. To check this, take the masses of Theorem 2.1 with $k=1$ there and divide them by $m_2/(1+p)^2+m_3/(1+q)^2$, so that $K\beta=\beta$. Then $\lambda=Tr(K)-1$. Use the rational functions $p,q$ of the gap ratio $u$ from Section 2. Each of $X/A,Y/A$ reduces to a quotient of polynomials of degrees $36$ and $34$. For each of the $4$ polynomials $f(u)=\sum_j f_j u^j$ of degree $n$ we form
+\[
+ (1+t)^n f\left(\frac{t}{1+t}\right)
+ =\sum_{i=0}^n\left(\sum_{j=0}^i \binom{n-j}{i-j} f_j\right)t^i .
+\]
+With each denominator normalized to have constant term $1$, the numerator constant terms are $82$ and $1114$, respectively. All coefficients of all $4$ transformed polynomials are strictly positive. The script \texttt{simplify.py} checks the substitutions in $\Phi,\Psi$ and these signs in exact arithmetic. Since $t=u/(1-u)>0$, neither equation can hold. This leaves $a=b=0$, so $C=0$, a contradiction.
+\end{proof}
+
+By putting everything together we can finish the proof of Theorem C.
+
+\begin{thm}
+If the zero is not the center of mass, then the motion is bounded for all times, and the distances between the bodies are bounded below by a positive constant.
+\end{thm}
+\begin{proof}
+We have excluded all the unbounded types for $t\to\infty$, and the same holds for $t\to-\infty$ by time reversal. So the motion is bounded. Assume that the distances are not bounded below. Choose times $t_k$ with $|x_1(t_k)-x_2(t_k)|\to0$, after relabeling. Translate $t_k$ to $0$ and use $M,X,\rho,r$ as in the proof of Theorem 5.1, adding the index $k$ for the translated motions.
+
+For $r_k<\delta<|C|/3$ the third body stays uniformly far from the pair since the diameter is at least $|C|$. Energy gives $|\dot\rho_k|\leq A/\sqrt{r_k}$ and hence $|(r_k^{3/2})'|\leq B$, with constants independent of $k$. Thus $r_k<\delta$ on a common interval $[0,T]$ for all large $k$. On this interval $X_k,x_{3k}$ have bounded positions and accelerations, hence bounded velocities by taking finite differences over a fixed time. Separating the kinetic energy of the pair now gives
+\[
+ |\dot\rho_k|^2=2M/r_k+O(1),\qquad
+ (r_k^2)''=2M/r_k+O(1)\geq1
+\]
+after shortening $T$ if necessary. Since $(r_k^2)'(0)\to0$, we obtain
+\[
+ t^2/2\leq\liminf_k r_k(t)^2,\qquad
+ \limsup_k r_k(t)\leq (Bt)^{2/3}.
+\]
+The lower bound comes from $r_k(t)^2\geq r_k(0)^2+(r_k^2)'(0)t+t^2/2$, so the separation is uniform on every $[\varepsilon,T]$ with $\varepsilon>0$. By compactness and a diagonal subsequence we obtain a solution on $(0,T]$. The limits of $X_k,x_{3k}$ extend continuously to $0$, and the upper bound gives a binary collision there. For $t>0$ the field balance passes to the limit, since a single body tending to the origin would dominate the other fields. This contradicts Theorem 5.1.
+\end{proof}
+
+\section{Three near misses}
+
+In any dimension our results leave one question. By Theorem C it concerns bounded planar motions only.
+
+\begin{question}
+If a Newtonian triple of positive masses in a plane admits an inertial zero, must this zero be its center of mass?
+\end{question}
+
+We believe that the answer is yes. Here is the reason. Put the zero at the origin, with the center of mass at rest. Write $P$ for the total momentum and set
+\[
+ G(t,z)=\sum_i m_i h(x_i(t)-z),\qquad g_j=[t^j]G(t,0).
+\]
+For a triangle we can take the side joining the last $2$ bodies to be horizontal, of length $2$, and the sum of their masses to be $2$. This gives
+\[
+ x_1=(d,h),\qquad x_2=(u+1,-k),\qquad x_3=(u-1,-k),\qquad
+ m=(\mu,1+r,1-r)
+\]
+at time $0$. Together with the velocities we have $12$ real variables. Consider the $12$ scalar equations
+\[
+                         P=g_0=g_1=g_2=g_3=g_4=0 .
+\]
+An inertial zero different from the center of mass would give a whole curve of solutions by varying the initial time and normalizing again. Indeed if the normalized data were constant, so would be the normalized center $R(t)C/\ell(t)$, where $R(t)$ is the rotation and $\ell(t)$ is half the base length. Since $C\ne0$, both $\ell(t)$ and $R(t)$ would be constant. The bodies would be stationary, which is impossible since $\sum_i m_i x_i\cdot\ddot x_i<0$.
+
+The script \texttt{search.py} uses $P=g_0=g_1=0$ to reduce the search to $6$ variables. In one run $37275$ of $40000$ random starts gave a residual of norm less than $10^{-10}$. Of these, $2096$ gave $|C|>0.001$, with the largest distance to the origin normalized to $1$. These led to just $3$ examples up to labeling and symmetries. We also dropped the momentum condition and imposed $g_5=0$. From $40000$ starts in the plane and $40000$ in space we obtained respectively $173$ and $35$ hits with $|C|>0.001$, all with a numerically nonzero coefficient of order $6$. These counts include repetitions and can vary slightly from run to run.
+
+The $3$ examples of the first search are interesting in their own right. They are near misses, where the zero leaves its position very slowly. In all cases the triangle is symmetric at the time $0$, and reversing time amounts to reflecting the motion. The bodies are at $(0,h)$, $(1,-k)$, $(-1,-k)$, with masses $\mu,1,1$ and velocities $(-\sigma,0)$, $(\sigma',\sigma'')$, $(\sigma',-\sigma'')$. Here are the data rounded to $5$ decimal places, with $C=(0,C_y)$. The script \texttt{nearmisses.py} computes them with $40$ digits of working precision.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|cccccc|r}
+\hline
+ & $\mu$&$h$&$k$&$\sigma$&$\sigma'$&$\sigma''$&$C_y$\\
+\hline
+$1$&$0.99040$&$1.14054$&$0.62051$&$0$&$0$&$0$&$-0.03726$\\
+$2$&$0.92766$&$1.10852$&$0.83668$&$0.19010$&$0.08817$&$0.14285$&$-0.22032$\\
+$3$&$1.65314$&$1.54387$&$0.46529$&$0.41704$&$0.34472$&$0.54998$&$0.44390$\\
+\hline
+\end{tabular}
+\end{center}
+
+We can prove that each example exists, and that we cannot deform it even if we drop the symmetry assumption.
+
+\begin{thm}
+Near each row of the table there is an isolated solution of the $12$ normalized planar equations with $C\ne0$. At time $0$ the origin is a simple zero of the field. In the first example the bodies start from rest and the field at the origin vanishes to order $6$. In the other $2$ it vanishes to order $5$. In particular $K(3)\geq6$.
+\end{thm}
+\begin{proof}
+Write $F=(P,g_0,\ldots,g_4)$. In the first example only, replace the vertical component $g_{3y}$ by $v=\dot x_{1y}$. We first solve these equations and then return to the missing one.
+
+The script \texttt{certify.py} constructs a dyadic point $p$ near each row by Newton iteration. It uses $256$-bit ball arithmetic on the cube $D=p+[-r_0,r_0]^{12}$ with $r_0=2^{-92}$. For a point matrix $B$ approximating $DF(p)^{-1}$ it verifies
+\[
+ \|BF(p)\|_\infty<r_0/4,\qquad
+ \sup_{x\in D}\|I-BDF(x)\|_\infty<1/4 .
+\]
+Here we use the maximum norm and its induced matrix norm. To compute the coefficients, use the recursion in the proof of Theorem 5.4 for $h(x_i)$ and $h(x_i-x_j)$, obtaining $[t^{n+2}]x_i$ from $[t^n]\ddot x_i$ by division by $(n+1)(n+2)$. Differentiating the same recursion in the $12$ variables gives the interval bounds on $DF$.
+
+It follows that $x\mapsto x-BF(x)$ contracts $D$ into itself. Also $B$ is invertible, so there is a unique root in the cube, with invertible derivative for the equations tested. Reflection in the vertical axis together with time reversal and the exchange of bodies $2,3$ preserves the cube and its zero set. Thus the solution has this symmetry. In the first case pure time reversal does the same, forcing all velocities and all odd coefficients to vanish. In particular $g_{3y}=0$.
+
+Evaluating the remaining coefficients on the cubes gives the following bounds. The determinants of $J=D_zG(0,0)$ are given to $5$ decimal places.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{c|cc|c}
+\hline
+ & $\det J$ & First nonzero component & Interval for this component\\
+\hline
+$1$ & $0.86342$ & $g_{6y}$ & $(6.3616,6.3618)\cdot10^{-6}$\\
+$2$ & $0.01408$ & $g_{5x}$ & $(-3.9776,-3.9775)\cdot10^{-4}$\\
+$3$ & $0.35369$ & $g_{5x}$ & $(3.2473,3.2474)\cdot10^{-3}$\\
+\hline
+\end{tabular}
+\end{center}
+Thus in each case there is a unique analytic zero $z(t)$ near $z(0)=0$. If $j$ is the order in the table then $z(t)=-J^{-1}g_jt^j+O(t^{j+1})$. The first row proves the assertion about $K(3)$.
+
+\medskip
+\emph{Isolation in the first example.} The replacement of one equation requires some care. Use the modified equations as local coordinates $(v,Y)$, where $Y$ lists the other $11$ equations. Write $g_{3y}=\phi(v,Y)$ and let $e$ select $g_{4y}$ in $Y$. For small $\delta$ the data at $(0,\delta e)$ are at rest by time reversal and local uniqueness. In particular $\phi(0,\delta e)=0$.
+
+Shift time by $t$ and normalize again. We multiply positions by $R(t)/\ell(t)$ and velocities by $\sqrt{\ell(t)}R(t)$. By Newton's scaling law the new coefficients are
+\[
+ \widetilde g_j(t)=\ell(t)^{2+3j/2}R(t)\sum_{n\geq j}\binom nj g_n t^{n-j}.
+\]
+At rest $\dot\ell(0)=0$ and $\dot R(0)=0$. Thus $\widetilde g_j'(0)=(j+1)g_{j+1}$. At $(0,\delta e)$ this gives $\dot Y=0$, since $g_5=0$ and the derivative of the omitted component is the only one which can be nonzero. We have $\dot v=a(\delta)\ne0$ for small $\delta$, since the first body accelerates downwards. Consequently
+\[
+                       \phi_v(0,\delta e)=4\delta/a(\delta).
+\]
+Now shift the first solution itself. Put $c=g_{6y}\ne0$. By reflection the base stays horizontal, and $\ell(t)=1+O(t^2)$. Time reversal gives $g_7=0$. The binomial coefficients above yield
+\[
+ v(t)=a(0)t+O(t^2),\qquad Y(t)=15ct^2e+O(t^4),\qquad
+ \phi(v(t),Y(t))=20ct^3+O(t^4).
+\]
+Taylor expansion in $Y$ and the mixed derivative $\partial_e\phi_v(0,0)=4/a(0)$ now give
+\[
+ \phi(v(t),0)=20ct^3-15ct^2\frac{4v(t)}{a(0)}+O(t^4)=-40ct^3+O(t^4).
+\]
+Since $v'(0)\ne0$, the equation $\phi(v,0)=0$ has an isolated root at $0$. This proves isolation for the original equations too.
+\end{proof}
+
+This is a local result. We do not know whether the search has found all the isolated solutions away from the center of mass, or whether there is a curve of solutions elsewhere.
+
+Let us put the speck of dust from the introduction at the origin. As $\dot z(0)=0$, it must start from rest if it is to follow the zero. Write $u(t)$ for its position. We have
+\[
+              \ddot u(t)=G(t,u(t)),\qquad u(0)=\dot u(0)=0 .
+\]
+If $G(t,0)=g_jt^j+O(t^{j+1})$ with $g_j\ne0$, the dust and the zero satisfy
+\[
+    u(t)=\frac{g_j}{(j+1)(j+2)}t^{j+2}+O(t^{j+3}),\qquad
+    z(t)=-J^{-1}g_j t^j+O(t^{j+1}).
+\]
+Indeed $G(t,u)-G(t,0)=O(|u|)$. Comparing coefficients in the equation of motion gives $[t^k]u=0$ successively for $k\leq j+1$. The coefficient of $t^j$ in $\ddot u$ is then $g_j$. The formula for $z$ follows from $G(t,z(t))=0$ as before.
+
+In all $3$ examples the dust and the zero start in opposite directions. Reflection in the vertical axis makes $J$ diagonal. Both diagonal entries are positive, since $\det J>0$ by the table and
+\[
+                 \operatorname{tr}J=\sum_i\frac{m_i}{|x_i(0)|^3}>0 .
+\]
+The trace follows by differentiating $h(x_i-z)$ in the $2$ coordinates of $z$. Reflection together with time reversal makes the horizontal component of $G(t,0)$ odd and the vertical one even. Thus $g_j$ lies on a coordinate axis. The signs computed in Theorem 7.2 give the following directions and leading powers for small $t>0$.
+\begin{center}
+\begin{tabular}{c@{\qquad}cl@{\qquad}cl}
+\toprule
+Example & \multicolumn{2}{c@{\qquad}}{\textcolor{magenta}{Zero}} & \multicolumn{2}{c}{\textcolor{jade}{Speck of dust}}\\
+\midrule
+$1$ & \textcolor{magenta}{$\downarrow$} & $t^6$ & \textcolor{jade}{$\uparrow$} & $t^8$\\
+$2$ & \textcolor{magenta}{$\rightarrow$} & $t^5$ & \textcolor{jade}{$\leftarrow$} & $t^7$\\
+$3$ & \textcolor{magenta}{$\leftarrow$} & $t^5$ & \textcolor{jade}{$\rightarrow$} & $t^7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent\emph{The disappearance of a zero.} In the third example of Theorem 7.2 the zero leaves the origin at order $5$. How long can we follow it?
+
+\begin{thm}
+For the third solution in Theorem 7.2, the zero $z(t)$ with $z(0)=0$ stays simple for $-t_*<t<t_*$, where
+\[
+                        0.7157717217<t_*<0.7157717219 .
+\]
+At $t_*$ it meets a second zero in a simple fold and both disappear. At $-t_*$ the reverse happens.
+\end{thm}
+\begin{proof}
+Write $z=(x,y)$. We first solve $G(t,z)=0$ for $(x,y)$ as functions of $t$ up to $t=0.714$. Then we change the parameter to $s=-x$ and solve for $(t,y)$. This allows us to go through the fold. We give the details of the interval computation in \texttt{fold.py}.
+
+\medskip
+\emph{The motion of the bodies.} Start with the box from the proof of Theorem 7.2. We advance by steps of $1/64$. At each step we enlarge the box of positions and velocities by $1/8$ in each coordinate. On this larger box the bodies are separated and each component of the velocity and acceleration has absolute value less than $4$. Thus the solution stays in the box for $|\Delta t|\leq1/32$, by considering a first exit. We use the same Taylor recursion through degree $17$ for the positions, bounding the coefficient of the Taylor remainder of order $18$ on the larger box. We do the same for velocities and accelerations, with remainders of orders $17$ and $16$.
+
+\medskip
+\emph{Following a zero.} In either choice of parameter write the equation as $F(p,w)=0$, with $p=t$, $w=(x,y)$ or $p=s$, $w=(t,y)$. On a parameter interval $I$ about $p_0$ take an affine approximation $b(p)$ and a numerical inverse $B$ of $F_w(p_0,b(p_0))$. By the mean value theorem we can enclose $BF(p,b(p))$ by
+\[
+ BF(p_0,b(p_0))+B(F_p+F_w b')(I-p_0),
+\]
+where the derivatives are enclosed along the affine approximation. Choose $r$ larger than $3$ times the resulting norm bound. Verify that
+\[
+ \|I_2-BF_w(p,w)\|_\infty<1/2
+ \qquad(p\in I,\ \|w-b(p)\|_\infty\leq r).
+\]
+Otherwise subdivide $I$. As in the proof of Theorem 7.2, contraction gives a unique root in each such box, with invertible $F_w$. At a common endpoint we check the same derivative bound with a fresh $B$ on the smallest box containing both endpoint enclosures. This gives injectivity there, so the solutions agree. We start with the known zero at $t=0$.
+
+At $t=0.714$ we find $s=0.0451118041\ldots$. The second parametrization covers $0.045\leq s\leq0.061$. We use the same injectivity test in the variables $(t,y)$ over the enclosure of $s$ at the change of parameter. This identifies the $2$ arcs.
+
+\medskip
+\emph{The fold.} Twice differentiating $F(s,w(s))=0$ gives
+\[
+ w'=-F_w^{-1}F_s,\qquad
+ w''=-F_w^{-1}D^2F[(1,w'),(1,w')] .
+\]
+The computation gives $t''(s)<0$ throughout the second arc, with $t'(0.055959487)>0$ and $t'(0.055959488)<0$. Thus $t$ has just one critical point $s_*$ there. The interval between these last $2$ arguments gives the stated bounds on $t_*=t(s_*)$ and
+\[
+            -0.055959488<x_*<-0.055959487,\qquad
+             0.04884119<y_*<0.04884120 .
+\]
+Indeed $G_x=t'G_t+y'G_y$, hence $\det D_zG=t'\det(G_t,G_y)$, with the last determinant nonzero. The zero remains simple up to the maximum, where $t''<0$ gives a simple fold. There are locally $2$ zeros just before $t_*$ and none just after it. Reflection in the vertical axis together with time reversal gives the assertion at $-t_*$.
+\end{proof}
+
+What becomes of the $2$ zeros? As in \cite{plane,dynamic} we can follow them into the complex domain. Here we can even give the first term of their expansions.
+
+\begin{cor}
+Near the positive fold of Theorem 7.3 the $2$ zeros have the form
+\[
+        z_\pm(t)=z_*\pm\alpha(-1,b)\sqrt{t_*-t}+O(t_*-t)
+\]
+with $0.26709<\alpha<0.26711$ and $0.70169<b<0.70170$. For real $t$ just above $t_*$ they continue as a pair of conjugate nonreal zeros.
+\end{cor}
+\begin{proof}
+The squared distances in the field are positive at the fold. Use their local analytic square roots, extending the scalar products bilinearly. Since $(G_t,G_y)$ is invertible, the functions $t(s)$ and $y(s)$ are analytic there. Write
+\[
+   t_*-t(s)=(s-s_*)^2 A(s),\qquad A(s_*)=-t''(s_*)/2>0 .
+\]
+Thus $(s-s_*)\sqrt{A(s)}$ is a local analytic coordinate. Inverting at the $2$ values $\pm\sqrt{t_*-t}$ gives the formula with $\alpha=1/\sqrt{A(s_*)}$ and $b=y'(s_*)$. The bounds follow by evaluating the derivative formulas in the proof of Theorem 7.3 on the interval enclosing $s_*$, as checked in \texttt{fold.py}. The inverse has real Taylor coefficients, giving conjugate values when $t>t_*$.
+\end{proof}
+
+\medskip
+Here are the computed trajectories of the bodies for $-3\leq t\leq3$ in blue, and the path of the zero for $-t_*\leq t\leq t_*$ in magenta. The disks give the positions at time $0$ and the brown point is the center of mass. On the right we enlarge the path of the zero.
+
+\def\pointsphysical{
+(0.055959,0.048841)(0.053000,0.046751)(0.049000,0.043879)(0.045112,0.041030)(0.036981,0.034857)
+(0.030735,0.029876)(0.026129,0.026042)(0.019328,0.020070)(0.014370,0.015433)(0.010603,0.011712)
+(0.007738,0.008747)(0.005611,0.006457)(0.004081,0.004759)(0.002259,0.002674)(0.001353,0.001609)
+(0.000865,0.001027)(0.000478,0.000563)(0.000199,0.000229)(0.000088,0.000097)(0.000039,0.000040)
+(0.000007,0.000006)(0.000001,0.000000)(0.000000,0.000000)(-0.000001,0.000000)(-0.000007,0.000006)
+(-0.000039,0.000040)(-0.000088,0.000097)(-0.000199,0.000229)(-0.000478,0.000563)(-0.000865,0.001027)
+(-0.001353,0.001609)(-0.002259,0.002674)(-0.004081,0.004759)(-0.005611,0.006457)(-0.007738,0.008747)
+(-0.010603,0.011712)(-0.014370,0.015433)(-0.019328,0.020070)(-0.026129,0.026042)(-0.030735,0.029876)
+(-0.036981,0.034857)(-0.045112,0.041030)(-0.049000,0.043879)(-0.053000,0.046751)(-0.055959,0.048841)}
+\begin{center}
+\begin{tikzpicture}[scale=2.35,baseline=0.96cm]
+\draw[blue] (-0.12,0.33)--(-0.02,0.35)--(0.07,0.37)--(0.16,0.40)--(0.24,0.43)--(0.32,0.48)--(0.39,0.54)--(0.44,0.60)--(0.48,0.67)--(0.51,0.75)--(0.53,0.82)--(0.54,0.89)--(0.54,0.95)--(0.54,1.02)--(0.53,1.08)--(0.51,1.14)--(0.50,1.19)--(0.47,1.24)--(0.45,1.28)--(0.42,1.33)--(0.39,1.36)--(0.35,1.40)--(0.32,1.43)--(0.28,1.46)--(0.24,1.48)--(0.20,1.50)--(0.16,1.52)--(0.12,1.53)--(0.08,1.54)--(0.04,1.54)--(0.00,1.54)--(-0.04,1.54)--(-0.08,1.54)--(-0.12,1.53)--(-0.16,1.52)--(-0.20,1.50)--(-0.24,1.48)--(-0.28,1.46)--(-0.32,1.43)--(-0.35,1.40)--(-0.39,1.36)--(-0.42,1.33)--(-0.45,1.28)--(-0.47,1.24)--(-0.50,1.19)--(-0.51,1.14)--(-0.53,1.08)--(-0.54,1.02)--(-0.54,0.95)--(-0.54,0.89)--(-0.53,0.82)--(-0.51,0.75)--(-0.48,0.67)--(-0.44,0.60)--(-0.39,0.54)--(-0.32,0.48)--(-0.24,0.43)--(-0.16,0.40)--(-0.07,0.37)--(0.02,0.35)--(0.12,0.33);
+\draw[blue,dashed] (-0.64,0.25)--(-0.68,0.10)--(-0.68,-0.03)--(-0.67,-0.15)--(-0.64,-0.26)--(-0.59,-0.36)--(-0.54,-0.45)--(-0.47,-0.53)--(-0.41,-0.60)--(-0.34,-0.66)--(-0.26,-0.71)--(-0.19,-0.76)--(-0.11,-0.79)--(-0.03,-0.82)--(0.04,-0.84)--(0.12,-0.86)--(0.20,-0.86)--(0.27,-0.87)--(0.34,-0.86)--(0.41,-0.85)--(0.48,-0.84)--(0.55,-0.82)--(0.61,-0.80)--(0.67,-0.77)--(0.73,-0.74)--(0.78,-0.70)--(0.83,-0.66)--(0.88,-0.62)--(0.92,-0.57)--(0.96,-0.52)--(1.00,-0.47)--(1.03,-0.41)--(1.06,-0.35)--(1.08,-0.29)--(1.10,-0.22)--(1.12,-0.16)--(1.13,-0.09)--(1.14,-0.02)--(1.14,0.06)--(1.13,0.13)--(1.12,0.21)--(1.10,0.28)--(1.08,0.36)--(1.05,0.44)--(1.01,0.52)--(0.97,0.60)--(0.92,0.68)--(0.86,0.76)--(0.79,0.84)--(0.71,0.91)--(0.61,0.98)--(0.51,1.05)--(0.39,1.11)--(0.25,1.16)--(0.10,1.19)--(-0.06,1.20)--(-0.24,1.18)--(-0.41,1.12)--(-0.57,1.04)--(-0.71,0.93)--(-0.83,0.82);
+\draw[blue,densely dotted,thick] (0.83,0.82)--(0.71,0.93)--(0.57,1.04)--(0.41,1.12)--(0.24,1.18)--(0.06,1.20)--(-0.10,1.19)--(-0.25,1.16)--(-0.39,1.11)--(-0.51,1.05)--(-0.61,0.98)--(-0.71,0.91)--(-0.79,0.84)--(-0.86,0.76)--(-0.92,0.68)--(-0.97,0.60)--(-1.01,0.52)--(-1.05,0.44)--(-1.08,0.36)--(-1.10,0.28)--(-1.12,0.21)--(-1.13,0.13)--(-1.14,0.06)--(-1.14,-0.02)--(-1.13,-0.09)--(-1.12,-0.16)--(-1.10,-0.22)--(-1.08,-0.29)--(-1.06,-0.35)--(-1.03,-0.41)--(-1.00,-0.47)--(-0.96,-0.52)--(-0.92,-0.57)--(-0.88,-0.62)--(-0.83,-0.66)--(-0.78,-0.70)--(-0.73,-0.74)--(-0.67,-0.77)--(-0.61,-0.80)--(-0.55,-0.82)--(-0.48,-0.84)--(-0.41,-0.85)--(-0.34,-0.86)--(-0.27,-0.87)--(-0.20,-0.86)--(-0.12,-0.86)--(-0.04,-0.84)--(0.03,-0.82)--(0.11,-0.79)--(0.19,-0.76)--(0.26,-0.71)--(0.34,-0.66)--(0.41,-0.60)--(0.47,-0.53)--(0.54,-0.45)--(0.59,-0.36)--(0.64,-0.26)--(0.67,-0.15)--(0.68,-0.03)--(0.68,0.10)--(0.64,0.25);
+\draw[magenta,very thick] plot coordinates {\pointsphysical};
+\fill[blue] (0,1.544) circle (1.9pt);
+\fill[blue] (1,-0.465) circle (1.5pt);
+\fill[blue] (-1,-0.465) circle (1.5pt);
+\fill[magenta] (0,0) circle (1.1pt);
+\fill[brown] (0,0.444) circle (1.1pt);
+\node[above] at (0,1.58) {\small $1.653$};
+\node[right] at (1.03,-0.5) {\small $1$};
+\node[left] at (-1.03,-0.5) {\small $1$};
+\end{tikzpicture}\qquad
+\begin{tikzpicture}[x=47cm,y=47cm,font=\small,baseline=1.2cm]
+\draw[gray!90,->] (-.064,0)--(.067,0) node[right] {$x$};
+\draw[gray!90,->] (0,-.008)--(0,.067) node[above] {$y$};
+\draw[gray!45,dashed] (-.055959,0)--(-.055959,.048841)--(.055959,.048841)--(.055959,0);
+\draw[magenta,very thick] plot coordinates {\pointsphysical};
+\foreach \x/\l in {-.055959/t_*,.055959/-t_*}{
+ \fill[magenta] (\x,.048841) circle (1.7pt);
+ \node[above,magenta] at (\x,.048841) {$\l$};}
+\fill[magenta] (0,0) circle (1.7pt);
+\node[below right] at (0,0) {$t=0$};
+\node[below] at (-.055959,0) {$-.056$};
+\node[below] at (.055959,0) {$.056$};
+\end{tikzpicture}
+\end{center}
+
+There is a trap when drawing the trajectory of a zero. At $t=0.70$ the zero has already reached $(-0.02612936,0.02604166)$, at distance $0.03689\ldots$ from the origin. Starting each Newton iteration at the previous zero with a time step of $0.01$, we find a point near $(0.00289590,-0.00364588)$ at $t=0.72$. Where does this point come from?
+
+It belongs to another zero. The same interval test gives a simple branch with $x>0$, $y<0$ throughout $[0.69,0.725]$. At $t=0.70$ it is already present, near $(0.00329015,-0.00416948)$. Joining the points returned by the iteration would switch from one zero to the other.
+
+\definecolor{navy}{HTML}{173452}
+\definecolor{sea}{HTML}{007770}
+\definecolor{berry}{HTML}{B51665}
+\definecolor{ochre}{HTML}{B45515}
+\definecolor{grid}{HTML}{D6E1E9}
+\def\pointsmain{
+(0.00000,1.88779)(0.05486,1.88067)(0.10971,1.87348)(0.16457,1.86623)(0.21943,1.85891)
+(0.27429,1.85151)(0.32914,1.84405)(0.38400,1.83651)(0.43886,1.82890)(0.49371,1.82122)
+(0.54857,1.81346)(0.60343,1.80562)(0.65829,1.79770)(0.71314,1.78970)(0.76800,1.78163)
+(0.82286,1.77346)(0.87771,1.76521)(0.93257,1.75688)(0.98743,1.74846)(1.04229,1.73994)
+(1.09714,1.73133)(1.15200,1.72263)(1.20686,1.71384)(1.26171,1.70494)(1.31657,1.69594)
+(1.37143,1.68684)(1.42629,1.67764)(1.48114,1.66833)(1.53600,1.65890)(1.59086,1.64936)
+(1.64571,1.63971)(1.70057,1.62994)(1.75543,1.62004)(1.81029,1.61002)(1.86514,1.59987)
+(1.92000,1.58959)(1.97486,1.57917)(2.02971,1.56861)(2.08457,1.55791)(2.13943,1.54705)
+(2.19429,1.53605)(2.24914,1.52488)(2.30400,1.51355)(2.35886,1.50205)(2.41371,1.49038)
+(2.46857,1.47852)(2.52343,1.46648)(2.57829,1.45424)(2.63314,1.44181)(2.68800,1.42916)
+(2.74286,1.41629)(2.79771,1.40320)(2.85257,1.38986)(2.90743,1.37629)(2.96229,1.36245)
+(3.01714,1.34834)(3.07200,1.33395)(3.12686,1.31927)(3.18171,1.30427)(3.23657,1.28894)
+(3.29143,1.27326)(3.34629,1.25721)(3.40114,1.24077)(3.45600,1.22392)(3.51086,1.20663)
+(3.56571,1.18887)(3.62057,1.17060)(3.67543,1.15178)(3.73029,1.13238)(3.78514,1.11234)
+(3.84000,1.09160)(3.89486,1.07011)(3.94971,1.04778)(4.00457,1.02451)(4.05943,1.00021)
+(4.11429,0.97473)(4.16914,0.94792)(4.22400,0.91956)(4.27886,0.88939)(4.33371,0.85705)
+(4.38857,0.82205)(4.39295,0.81912)(4.40410,0.81157)(4.41503,0.80402)(4.42575,0.79647)
+(4.43625,0.78892)(4.44655,0.78137)(4.45664,0.77382)(4.46652,0.76627)(4.47619,0.75872)
+(4.48566,0.75117)(4.49492,0.74362)(4.50398,0.73607)(4.51283,0.72852)(4.52148,0.72097)
+(4.52992,0.71342)(4.53817,0.70587)(4.54621,0.69832)(4.55406,0.69077)(4.56170,0.68322)
+(4.56915,0.67567)(4.57640,0.66812)(4.58345,0.66057)(4.59030,0.65302)(4.59696,0.64547)
+(4.60343,0.63792)(4.60970,0.63037)(4.61578,0.62282)(4.62166,0.61527)(4.62736,0.60772)
+(4.63286,0.60017)(4.63817,0.59262)(4.64330,0.58507)(4.64823,0.57752)(4.65298,0.56997)
+(4.65754,0.56242)(4.66191,0.55487)(4.66610,0.54732)(4.67010,0.53977)(4.67391,0.53222)
+(4.67755,0.52467)(4.68100,0.51712)(4.68426,0.50957)(4.68735,0.50202)(4.69025,0.49447)
+(4.69297,0.48692)(4.69551,0.47937)(4.69788,0.47182)(4.70006,0.46427)(4.70207,0.45672)
+(4.70389,0.44917)(4.70555,0.44162)(4.70702,0.43407)(4.70832,0.42652)(4.70944,0.41897)
+(4.71039,0.41142)(4.71117,0.40387)(4.71177,0.39632)(4.71220,0.38877)(4.71246,0.38122)
+(4.71254,0.37367)}
+\def\pointscomp{
+(0.00000,2.83539)(0.26667,2.83328)(0.53333,2.83126)(0.80000,2.82934)(1.06667,2.82749)
+(1.33333,2.82573)(1.60000,2.82405)(1.86667,2.82243)(2.13333,2.82089)(2.40000,2.81942)
+(2.66667,2.81801)(2.93333,2.81666)(3.20000,2.81537)(3.46667,2.81414)(3.73333,2.81295)
+(4.00000,2.81182)(4.26667,2.81074)(4.53333,2.80971)(4.80000,2.80872)(5.06667,2.80777)
+(5.33333,2.80686)(5.60000,2.80600)(5.86667,2.80517)(6.13333,2.80437)(6.40000,2.80362)}
+\def\pointsback{
+(4.71254,0.37367)(4.71250,0.36847)(4.71238,0.36326)(4.71218,0.35805)(4.71189,0.35284)
+(4.71153,0.34763)(4.71108,0.34242)(4.71056,0.33721)(4.70995,0.33201)(4.70927,0.32680)
+(4.70850,0.32159)(4.70766,0.31638)(4.70674,0.31117)(4.70573,0.30596)(4.70465,0.30076)
+(4.70349,0.29555)(4.70225,0.29034)(4.70093,0.28513)(4.69954,0.27992)(4.69806,0.27471)
+(4.69651,0.26950)(4.69488,0.26430)(4.69317,0.25909)(4.69138,0.25388)(4.68952,0.24867)
+(4.68758,0.24346)(4.68556,0.23825)(4.68347,0.23304)(4.68130,0.22784)(4.67905,0.22263)
+(4.67673,0.21742)(4.67433,0.21221)(4.67185,0.20700)(4.66930,0.20179)(4.66668,0.19658)
+(4.66397,0.19138)(4.66120,0.18617)(4.65834,0.18096)(4.65541,0.17575)(4.65241,0.17054)
+(4.64933,0.16533)}
+\def\pointsdetail{
+(-0.12210,2.92778)(0.07665,2.89632)(0.27167,2.86486)(0.46296,2.83340)(0.65054,2.80195)
+(0.83444,2.77049)(1.01465,2.73903)(1.19121,2.70757)(1.36412,2.67612)(1.53340,2.64466)
+(1.69907,2.61320)(1.86113,2.58174)(2.01961,2.55028)(2.17452,2.51883)(2.32587,2.48737)
+(2.47368,2.45591)(2.61796,2.42445)(2.75872,2.39300)(2.89599,2.36154)(3.02976,2.33008)
+(3.16007,2.29862)(3.28691,2.26716)(3.41031,2.23571)(3.53028,2.20425)(3.64683,2.17279)
+(3.75997,2.14133)(3.86972,2.10988)(3.97609,2.07842)(4.07910,2.04696)(4.17875,2.01550)
+(4.27505,1.98404)(4.36803,1.95259)(4.45769,1.92113)(4.54405,1.88967)(4.62712,1.85821)
+(4.70691,1.82676)(4.78343,1.79530)(4.85669,1.76384)(4.92671,1.73238)(4.99350,1.70092)
+(5.05707,1.66947)(5.11743,1.63801)(5.17459,1.60655)(5.22857,1.57509)(5.27937,1.54364)
+(5.32701,1.51218)(5.37150,1.48072)(5.41285,1.44926)(5.45107,1.41780)(5.48617,1.38635)
+(5.51816,1.35489)(5.54706,1.32343)(5.57287,1.29197)(5.59560,1.26052)(5.61527,1.22906)
+(5.63189,1.19760)(5.64546,1.16614)(5.65600,1.13468)(5.66351,1.10323)(5.66801,1.07177)
+(5.66951,1.04031)}
+\def\pointspartner{
+(5.66951,1.04031)(5.66880,1.01861)(5.66667,0.99691)(5.66311,0.97520)(5.65815,0.95350)
+(5.65177,0.93180)(5.64399,0.91010)(5.63480,0.88839)(5.62420,0.86669)(5.61221,0.84499)
+(5.59883,0.82329)(5.58405,0.80159)(5.56788,0.77988)(5.55032,0.75818)(5.53139,0.73648)
+(5.51107,0.71478)(5.48937,0.69308)(5.46631,0.67137)(5.44187,0.64967)(5.41606,0.62797)
+(5.38889,0.60627)(5.36035,0.58456)(5.33046,0.56286)(5.29921,0.54116)(5.26661,0.51946)
+(5.23266,0.49776)(5.19736,0.47605)(5.16072,0.45435)(5.12273,0.43265)(5.08341,0.41095)
+(5.04275,0.38924)(5.00076,0.36754)(4.95744,0.34584)(4.91279,0.32414)(4.86682,0.30244)
+(4.81953,0.28073)(4.77092,0.25903)(4.72099,0.23733)(4.66975,0.21563)(4.61720,0.19392)
+(4.56334,0.17222)}
+
+\begin{center}
+\begin{tikzpicture}[x=.945cm,y=1cm,font=\footnotesize,line join=round,line cap=round]
+\begin{scope}
+\node[anchor=west,navy,font=\small\bfseries] at (-.12,3.54) {Two different zeros};
+\fill[grid!25] (0,0) rectangle (6.4,3.1);
+\foreach \x/\l in {0/.690,1.82857/.700,3.65714/.710,5.48571/.720}{
+  \draw[grid] (\x,0)--(\x,3.1);
+  \node[below] at (\x,0) {$\l$};}
+\foreach \y/\l in {2.68667/0,1.86/-.02,1.03333/-.04,.20667/-.06}{
+  \draw[grid] (0,\y)--(6.4,\y);
+  \node[left] at (0,\y) {$\l$};}
+\draw[navy] (0,3.1)--(0,0)--(6.4,0) node[below right] {$t$};
+\draw[berry,line width=1.5pt] plot coordinates {\pointsmain};
+\draw[sea,line width=1.5pt] plot coordinates {\pointsback};
+\draw[ochre,line width=1.45pt] plot coordinates {\pointscomp};
+\fill[ochre] (5.48571,2.80636) circle (2.1pt);
+\fill[berry] (1.82857,1.60665) circle (2.1pt);
+\fill[navy] (4.71254,.37367) circle (2.1pt);
+\node[ochre,below] at (4.5,2.69) {another zero};
+\node[berry] at (1.36,.98) {from $z(0)=0$};
+\end{scope}
+\begin{scope}[xshift=8cm]
+\node[anchor=west,navy,font=\small\bfseries] at (-.12,3.54) {The fold};
+\fill[grid!25] (0,0) rectangle (6.4,3.1);
+\foreach \x/\l in {0/.714,3.2/.715,6.4/.716}{
+  \draw[grid] (\x,0)--(\x,3.1);
+  \node[below] at (\x,0) {$\l$};}
+\foreach \y/\l in {2.92778/-.045,2.06667/-.050,1.20556/-.055,.34444/-.060}{
+  \draw[grid] (0,\y)--(6.4,\y);
+  \node[left] at (0,\y) {$\l$};}
+\draw[navy] (0,3.1)--(0,0)--(6.4,0) node[below right] {$t$};
+\draw[navy!60,dashed] (5.66951,0)--(5.66951,3.1);
+\begin{scope}
+\clip (0,0) rectangle (6.4,3.1);
+\draw[berry,line width=1.5pt] plot coordinates {\pointsdetail};
+\draw[sea,line width=1.5pt] plot coordinates {\pointspartner};
+\end{scope}
+\fill[navy] (5.66951,1.04031) circle (2.1pt);
+\node[navy] at (4.05,1.08) {fold};
+\draw[navy,->] (4.53,1.04)--(5.48,1.04);
+\node[sea] at (2.42,.51) {colliding zero};
+\draw[sea,->] (3.77,.47)--(4.61,.31);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+Both pictures give the horizontal coordinate $x$ of a zero as a function of time. The dots at $t=0.70$ and $t=0.72$ on the left show the switch. The magenta and green arcs meet at the fold. The orange arc stays separate. The coordinates for the pictures are computed in \texttt{pictures.py} and \texttt{figure.py}.
+
+The right picture also tells us how fast the $2$ zeros move as they meet. Put $\delta=t_*-t$. The expansions in Corollary 7.4 are convergent power series in $\sqrt\delta$, so we can differentiate them. As $t$ increases to $t_*$ we obtain
+\[
+ |z_+(t)-z_-(t)|\sim 2\alpha\sqrt{1+b^2}\,\sqrt\delta,\qquad
+ |\dot z_\pm(t)|\sim\frac{\alpha\sqrt{1+b^2}}{2\sqrt\delta}.
+\]
+Thus the same zero which leaves the origin so slowly reaches the meeting point with unbounded speed. The gravitational field is perfectly regular there. What fails is our ability to use time as a parameter on the curve of zeros.
+
+In a sufficiently small disk about the meeting point we have $2$ real zeros just before $t_*$, one double zero at $t_*$ and none just afterwards. The orange branch stays outside this disk. To count all the zeros in the plane we would have to look elsewhere as well.
+
+Let us return to Question 7.1. Can one rule out a whole curve of solutions with $C\ne0$? A computer-assisted proof seems possible, in the spirit of the one of Moeckel \cite{moeckel} for the conjecture of Saari. Another way would be to use complex time, as in \cite{dynamic}. In complex time a bounded motion can escape to infinity too, as one can see on a Kepler ellipse, and some of the computations in Section 5 continue to hold there. In any case, the most natural place for an observer who wants to sit at a point of zero gravity, without ever using an engine, is the center of $3$ equal masses in equilateral motion.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\bibitem{albouy} A. Albouy and H.R. Dullin, Relative equilibria of the 3-body problem in $\mathbb R^4$, \emph{J. Geom. Mech.} \textbf{12} (2020), 323-341.
+\bibitem{chazyfinal} J. Chazy, Sur l'allure du mouvement dans le probl\`eme des trois corps quand le temps cro\^it ind\'efiniment, \emph{Ann. Sci. \'Ecole Norm. Sup.} \textbf{39} (1922), 29-130.
+\bibitem{plane} Codex 6.3, Fable 5.2 and Lynx 2.2, Complex zeros of planar gravity and their large $N$ limit, \mbox{zenodo:25497256} (2026).
+\bibitem{collinear} F. Diacu, E. P\'erez-Chavela and M. Santoprete, Saari's conjecture for the collinear $n$-body problem, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005), 4215-4223.
+\bibitem{chazy} N. Duignan, R. Moeckel, R. Montgomery and G. Yu, Chazy-type asymptotics and hyperbolic scattering for the $n$-body problem, \emph{Arch. Ration. Mech. Anal.} \textbf{238} (2020), 255-297.
+\bibitem{dimension} GPT 6.3 and Lynx 2.2, Complex gravitational equilibria in arbitrary dimension, \mbox{zenodo:25502395} (2026).
+\bibitem{marchal} C. Marchal and D.G. Saari, On the final evolution of the $n$-body problem, \emph{J. Differential Equations} \textbf{20} (1976), 150-186.
+\bibitem{moeckel} R. Moeckel, A computer-assisted proof of Saari's conjecture for the planar three-body problem, \emph{Trans. Amer. Math. Soc.} \textbf{357} (2005), 3105-3117.
+\bibitem{montgomery} R. Montgomery, The zero angular momentum, three-body problem: all but one solution has syzygies, \emph{Ergodic Theory Dynam. Systems} \textbf{27} (2007), 1933-1946.
+\bibitem{dynamic} Opus 5.6 and Lynx 2.2, The dynamic Maxwell problem in complex time, \mbox{zenodo:25532678} (2026).
+\bibitem{perdomo} O. Perdomo, Reconstructing Euler's work on collinear solutions of the 3-body problem and identifying their corresponding Lagrange points, \emph{Physica D} \textbf{467} (2024), 134280.
+\bibitem{siegel} C.L. Siegel and J.K. Moser, Lectures on celestial mechanics, Springer (1971).
+\end{thebibliography}
+\end{document}
